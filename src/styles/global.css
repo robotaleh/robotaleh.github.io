@@ -106,15 +106,10 @@ body {
 a {
   color: var(--green);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
 }
 
 a:hover {
   color: var(--green-strong);
-  border-bottom-color: currentColor;
   text-decoration: none;
 }
 
@@ -144,20 +139,6 @@ h3 {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 1.5rem;
-}
-
-/* --- enlaces con subrayado animado --------------------------- */
-
-.link-anim {
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.link-anim:hover {
-  border-color: currentColor;
-  text-decoration: none;
 }
 
 /* --- etiquetas monospace ------------------------------------- */
@@ -797,12 +778,11 @@ h3 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--green-strong);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .cta-link:hover {
-  border-color: currentColor;
+  color: var(--green);
   text-decoration: none;
 }
 
