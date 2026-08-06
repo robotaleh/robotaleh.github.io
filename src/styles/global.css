@@ -423,16 +423,18 @@ h3 {
 /* --- banda terminal (Monokai oscuro) ---------------------------- */
 
 .term-band {
-  --mk-bg: #272822;
+  --mk-bg: #2e2a24;
   --mk-green: #a6e22e;
   --mk-cyan: #66d9ef;
+  --mk-pink: #f92672;
+  --mk-orange: #fd971f;
   --mk-fg: #f8f8f2;
   max-width: var(--maxw);
   margin: clamp(2.5rem, 6vw, 4rem) auto 0;
   padding: 1.2rem 0;
   background: var(--mk-bg);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid rgba(248, 248, 242, 0.09);
+  border-bottom: 1px solid rgba(248, 248, 242, 0.09);
 }
 
 .term-prompt {
@@ -446,6 +448,14 @@ h3 {
 
 .term-user {
   color: var(--mk-green);
+}
+
+.term-at {
+  color: var(--mk-pink);
+}
+
+.term-host {
+  color: var(--mk-orange);
 }
 
 .term-path {
