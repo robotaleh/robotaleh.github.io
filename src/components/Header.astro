@@ -32,3 +32,10 @@ const items = [
     </nav>
   </div>
 </header>
+
+<script is:inline>
+  const siteHeader = document.querySelector('.site-header');
+  const onScroll = () => siteHeader.classList.toggle('is-stuck', window.scrollY > 0);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
