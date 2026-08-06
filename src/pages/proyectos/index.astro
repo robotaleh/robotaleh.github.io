@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) =>
+  (b.data.fecha ?? '').localeCompare(a.data.fecha ?? '')
+);
+---
+
+<Base
+  title="Proyectos"
+  description="Proyectos personales y del equipo OPRobots: robots de competición y herramientas del directo."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label">registro de proyectos</p>
+      <h1>Proyectos</h1>
+      <p>
+        Robots de competición y herramientas del directo. Cada proyecto: problema, solución y
+        resultado medible.
+      </p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid-projects">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+</Base>

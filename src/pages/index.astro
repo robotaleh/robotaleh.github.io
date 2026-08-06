@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import SectionLabel from '../components/SectionLabel.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const destacados = await getCollection('projects', ({ data }) => data.destacado === true);
+
+const logros = (await getCollection('logros')).sort((a, b) => {
+  if (a.data.año && b.data.año) return b.data.año.localeCompare(a.data.año);
+  if (a.data.año) return -1;
+  if (b.data.año) return 1;
+  return 0;
+});
+const recientes = logros.slice(0, 4);
+---
+
+<Base
+  title="robotaleh"
+  description="Desarrollador backend, director de software en OPRobots y streamer. Software de competición — siguelíneas, micromouse y robotracer — y herramientas del directo."
+>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="label">robotaleh — desarrollador backend · streamer</p>
+      <h1 class="masthead-title">
+        Software para robots que compiten, <em>con datos detrás.</em>
+      </h1>
+      <p class="masthead-lead">
+        Desarrollo el software de nuestros robots de competición — siguelíneas, micromouse y
+        robotracer — y las herramientas del directo: guardado de VOD, clips y overlay de chat.
+        Esto es el registro de lo que hacemos, con resultados y sin relleno.
+      </p>
+      <p class="masthead-lines">vigo, españa — OPRobots · desde 2017</p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num">2017</span>
+          <span class="stat-desc">equipo OPRobots, en Vigo</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-desc">categorías de competición</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-desc">países en torneos internacionales</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1</span>
+          <span class="stat-desc">título: siguelíneas más rápido de España</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="01" text="Proyectos destacados" />
+        <a class="section-link" href="/proyectos/">todos los proyectos →</a>
+      </div>
+      <div class="grid-projects">
+        {destacados.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="02" text="En la pista" />
+        <a class="section-link" href="/logros/">todos los logros →</a>
+      </div>
+      <ul class="timeline">
+        {recientes.map((l) => (
+          <li class="timeline-item">
+            <div>
+              {l.data.año && <span class="timeline-year">{l.data.año}</span>}
+              <span class={`timeline-tag ${l.data.tipo}`}>{l.data.tipo}</span>
+            </div>
+            <div>
+              <h2 class="timeline-title">{l.data.titulo}</h2>
+              {l.data.lugar && <p class="timeline-place">{l.data.lugar}</p>}
+              {l.data.detalle && <p class="timeline-detail">{l.data.detalle}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="03" text="En directo" />
+      </div>
+      <p class="masthead-lead">
+        Directos de desarrollo y de competición con el equipo, y herramientas propias para el
+        flujo del directo.
+      </p>
+      <p>
+        <a class="btn" href="https://www.twitch.tv/oprobots" rel="me">twitch ↗</a>{' '}
+        <a class="btn" href="https://www.youtube.com/@oprobots" rel="me">youtube ↗</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+---
+interface Props {
+  text?: string;
+}
+
+const { text = 'MOCK' } = Astro.props;
+---
+
+<span class="mock-tag" title="Contenido de ejemplo pendiente de sustituir">{text}</span>

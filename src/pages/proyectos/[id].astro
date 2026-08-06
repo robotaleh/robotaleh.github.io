@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import MockTag from '../../components/MockTag.astro';
+import ResultsTable from '../../components/ResultsTable.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import FigurePlaceholder from '../../components/FigurePlaceholder.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const {
+  title,
+  subtitle,
+  categoria,
+  fecha,
+  estado,
+  mock,
+  image,
+  video,
+  repo,
+  tags,
+  resultados,
+} = project.data;
+---
+
+<Base title={title} description={subtitle}>
+  <article>
+    <header class="page-head project-head">
+      <div class="wrap">
+        <p class="label">
+          <a href="/proyectos/">Proyectos</a>{' / '}{categoria}
+        </p>
+        <h1>{title}</h1>
+        {subtitle && <p class="project-subtitle">{subtitle}</p>}
+        <div class="project-meta">
+          {mock && <MockTag />}
+          {fecha && <span>{fecha}</span>}
+          {estado && <span>estado: {estado}</span>}
+          {tags && <span>stack: {tags.join(' · ')}</span>}
+        </div>
+      </div>
+    </header>
+    <div class="project-body">
+      <div class="wrap">
+        {video ? (
+          <YouTubeEmbed id={video} caption={subtitle} />
+        ) : image ? (
+          <FigurePlaceholder name={image} caption={subtitle} />
+        ) : null}
+        <div class="prose">
+          <Content />
+        </div>
+        {resultados && resultados.length > 0 && (
+          <section class="prose" style="margin-top: 2.5rem">
+            <h2>Resultados</h2>
+            <ResultsTable resultados={resultados} />
+          </section>
+        )}
+        {repo && (
+          <p style="margin-top: 2.5rem">
+            <a class="btn" href={repo} rel="external">Repositorio ↗</a>
+          </p>
+        )}
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import MockTag from '../components/MockTag.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+
+const herramientas = [
+  {
+    titulo: 'Guardado de VOD',
+    descripcion:
+      'Descarga y archivado automático de los VODs del directo al terminar la retransmisión, para no perder material.',
+    estado: 'en uso',
+  },
+  {
+    titulo: 'Generador de clips',
+    descripcion:
+      'Recorte y exportación de clips a partir de los VODs guardados, sin interrumpir el directo.',
+    estado: 'en uso',
+  },
+  {
+    titulo: 'Overlay de chat clickthrough',
+    descripcion:
+      'Chat translúcido en pantalla con clickthrough, integrable en OBS sin captura de ventana.',
+    estado: 'en uso',
+  },
+];
+---
+
+<Base
+  title="Stream"
+  description="Herramientas propias para el directo: guardado de VOD, generación de clips y overlay de chat clickthrough."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label">OPRobots · twitch · youtube</p>
+      <h1>Stream</h1>
+      <p>
+        El canal del equipo y las herramientas que construyo para el flujo del directo: VODs
+        archivados automáticamente, clips sin cortar la retransmisión y un overlay de chat
+        que no se interpone.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="01" text="Herramientas del directo" />
+      </div>
+      <div class="timeline">
+        {herramientas.map((h, i) => (
+          <article class="timeline-item">
+            <div>
+              <span class="timeline-year">{String(i + 1).padStart(2, '0')}</span>
+              <span class="timeline-tag nac">herramienta</span>
+            </div>
+            <div>
+              <h2 class="timeline-title">{h.titulo}{' '}<MockTag /></h2>
+              <p class="timeline-detail">{h.descripcion}</p>
+              <p class="timeline-place">estado: {h.estado}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="02" text="Canal" />
+      </div>
+      <p class="masthead-lead">
+        Directos de desarrollo y de competición. Hardware y software del equipo, abiertos.
+      </p>
+      <p>
+        <a class="btn" href="https://www.twitch.tv/oprobots" rel="me">twitch ↗</a>{' '}
+        <a class="btn" href="https://www.youtube.com/@oprobots" rel="me">youtube ↗</a>
+      </p>
+    </div>
+  </section>
+</Base>
