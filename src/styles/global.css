@@ -423,7 +423,6 @@ h3 {
 /* --- banda terminal (Monokai oscuro) ---------------------------- */
 
 .term-band {
-  --mk-bg: #2e2a24;
   --mk-green: #a6e22e;
   --mk-cyan: #66d9ef;
   --mk-pink: #f92672;
@@ -432,7 +431,7 @@ h3 {
   max-width: var(--maxw);
   margin: clamp(2.5rem, 6vw, 4rem) auto 0;
   padding: 1.2rem 0;
-  background: var(--mk-bg);
+  background: rgba(46, 42, 36, 0.7);
   border-top: 1px solid rgba(248, 248, 242, 0.09);
   border-bottom: 1px solid rgba(248, 248, 242, 0.09);
 }
