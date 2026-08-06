@@ -280,8 +280,23 @@ h3 {
 .masthead-grid {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
+  grid-template-areas:
+    'intro portrait'
+    'body portrait';
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
+}
+
+.masthead-intro {
+  grid-area: intro;
+}
+
+.masthead-body {
+  grid-area: body;
+}
+
+.portrait {
+  grid-area: portrait;
 }
 
 .masthead > .wrap > .label {
@@ -377,14 +392,22 @@ h3 {
 
 @media (max-width: 760px) {
   .masthead-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 1fr 10.5rem;
+    grid-template-areas:
+      'intro portrait'
+      'body body';
+    gap: 1.25rem;
+    align-items: center;
   }
 
   .portrait {
-    order: -1;
-    max-width: 14rem;
-    margin: 0 auto 0.5rem;
+    max-width: none;
+    margin: 0;
+  }
+
+  .masthead-intro .masthead-title {
+    font-size: 1.8rem;
+    margin-bottom: 0;
   }
 }
 
