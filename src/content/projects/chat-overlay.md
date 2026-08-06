@@ -4,7 +4,6 @@ subtitle: Chat translúcido y clickthrough para OBS
 categoria: herramienta stream
 fecha: '2025'
 estado: en uso
-destacado: true
 mock: true
 tags:
   - OBS

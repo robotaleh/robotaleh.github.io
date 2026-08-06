@@ -4,8 +4,10 @@ subtitle: Cronómetro de micromouse y siguelíneas con interfaz web para OBS
 categoria: herramienta stream
 fecha: '2025'
 estado: en uso
+destacado: true
 mock: true
 repo: https://github.com/OPRobots/IRTimer
+image: '/images/irtimer_01.webp'
 tags:
   - ESP32
   - interfaz web

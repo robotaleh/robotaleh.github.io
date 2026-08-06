@@ -1,13 +1,13 @@
 ---
-title: FujitoraBot
-subtitle: Robotracer de competición — succión, brushless y STM32F4
+title: FujitoraBot2
+subtitle: Robotracer de competición — 24 sensores de línea, MPU-6500 y diseño modular
 categoria: robotracer
 fecha: 2023 — 2025
 estado: en competición
 destacado: true
 mock: true
-repo: https://github.com/OPRobots/FujitoraBot
-image: '/images/fujitorabot_01.webp'
+repo: https://github.com/OPRobots/FujitoraBot2
+image: '/images/fujitorabot2_01.webp'
 tags:
   - STM32F4
   - brushless
