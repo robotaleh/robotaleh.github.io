@@ -2,15 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import SectionLabel from '../components/SectionLabel.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import MockTag from '../components/MockTag.astro';
 
 const destacados = (await getCollection('projects', ({ data }) => data.destacado === true)).sort(
   (a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99)
 );
-
-const principal = destacados.find((p) => p.data.image);
-const resto = destacados.filter((p) => p !== principal);
 
 const logros = (await getCollection('logros')).sort((a, b) => {
   if (a.data.año && b.data.año) return b.data.año.localeCompare(a.data.año);
@@ -92,30 +88,38 @@ const recientes = logros.slice(0, 4);
         <SectionLabel index="01" text="Proyectos destacados" />
         <a class="section-link" href="/proyectos/">todos los proyectos →</a>
       </div>
-      <div class="featured-asym">
-        {principal && <ProjectCard project={principal} index={1} image feature />}
-        <div class="feature-side">
-          {resto.map((p, i) => (
-            <a class="side-row" href={`/proyectos/${p.id}/`}>
-              {p.data.image && (
-                <img class="side-img" src={p.data.image} alt={p.data.title} loading="lazy" />
-              )}
-              <span class="side-body">
-                <span class="card-top">
-                  <span class="card-cat">{p.data.categoria}</span>
-                  <span class="card-idx">{String(i + 2).padStart(2, '0')}</span>
-                </span>
-                <span class="side-title">{p.data.title}</span>
-                {p.data.subtitle && <span class="side-sub">{p.data.subtitle}</span>}
-                <span class="side-foot">
-                  {p.data.fecha && <span class="card-date">{p.data.fecha}</span>}
-                  {p.data.mock && <MockTag />}
-                </span>
-              </span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+      <div class="mosaic">
+        {destacados.map((p, i) => (
+          <a
+            class:list={['mosaic-tile', { 'mosaic-tile--wide': i === 0 }]}
+            href={`/proyectos/${p.id}/`}
+          >
+            {p.data.image && (
+              <img
+                class="mosaic-img"
+                src={p.data.image}
+                alt={p.data.title}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            )}
+            <div class="mosaic-cap">
+              <p class="mosaic-meta">
+                <span class="card-cat">{p.data.categoria}</span>
+                <span class="card-idx">{String(i + 1).padStart(2, '0')}</span>
+              </p>
+              <div class="mosaic-text">
+                <h2 class="mosaic-title">{p.data.title}</h2>
+                {p.data.subtitle && <p class="mosaic-sub">{p.data.subtitle}</p>}
+              </div>
+              <p class="mosaic-foot">
+                {p.data.fecha && <span class="card-date">{p.data.fecha}</span>}
+                {i === 0 && p.data.estado && <span class="mosaic-state">{p.data.estado}</span>}
+                {p.data.mock && <MockTag />}
+                <span class="row-arrow" aria-hidden="true">↗</span>
+              </p>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
