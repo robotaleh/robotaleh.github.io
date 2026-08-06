@@ -7,7 +7,7 @@ estado: en competición
 destacado: true
 mock: true
 repo: https://github.com/OPRobots/FujitoraBot
-image: fujitorabot_01.webp
+image: '/images/fujitorabot_01.webp'
 tags:
   - STM32F4
   - brushless

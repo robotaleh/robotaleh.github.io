@@ -5,23 +5,36 @@ import MockTag from './MockTag.astro';
 interface Props {
   project: CollectionEntry<'projects'>;
   index?: number;
+  image?: boolean;
 }
 
-const { project, index = 0 } = Astro.props;
-const { title, subtitle, categoria, fecha, mock } = project.data;
+const { project, index = 0, image = false } = Astro.props;
+const { title, subtitle, categoria, fecha, mock, image: imagePath } = project.data;
 ---
 
-<article class="card">
-  <p class="card-top">
-    <span class="card-cat">{categoria}</span>
-    {index > 0 && <span class="card-idx">{String(index).padStart(2, '0')}</span>}
-  </p>
-  <h2 class="card-title">
-    <a class="card-link link-anim" href={`/proyectos/${project.id}/`}>{title}</a>
-  </h2>
-  {subtitle && <p class="card-sub">{subtitle}</p>}
-  <p class="card-foot">
-    {fecha && <span class="card-date">{fecha}</span>}
-    {mock && <MockTag />}
-  </p>
+<article class:list={['card', { 'card--media': image && imagePath }]}>
+  {image && imagePath && (
+    <img
+      class="card-img"
+      src={imagePath}
+      alt={title}
+      width="900"
+      height="675"
+      loading="lazy"
+    />
+  )}
+  <div class="card-content">
+    <p class="card-top">
+      <span class="card-cat">{categoria}</span>
+      {index > 0 && <span class="card-idx">{String(index).padStart(2, '0')}</span>}
+    </p>
+    <h2 class="card-title">
+      <a class="card-link link-anim" href={`/proyectos/${project.id}/`}>{title}</a>
+    </h2>
+    {subtitle && <p class="card-sub">{subtitle}</p>}
+    <p class="card-foot">
+      {fecha && <span class="card-date">{fecha}</span>}
+      {mock && <MockTag />}
+    </p>
+  </div>
 </article>

@@ -7,7 +7,7 @@ estado: en competición
 destacado: true
 mock: true
 repo: https://github.com/OPRobots/ZoroBot3
-image: zorobot3_01.webp
+image: '/images/zorobot3_01.webp'
 tags:
   - STM32F4
   - encoders magnéticos

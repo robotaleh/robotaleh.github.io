@@ -6,6 +6,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 
 const destacados = await getCollection('projects', ({ data }) => data.destacado === true);
 
+const principal = destacados.find((p) => p.data.image);
+const resto = destacados.filter((p) => p !== principal);
+
 const logros = (await getCollection('logros')).sort((a, b) => {
   if (a.data.año && b.data.año) return b.data.año.localeCompare(a.data.año);
   if (a.data.año) return -1;
@@ -78,8 +81,44 @@ const recientes = logros.slice(0, 4);
         <SectionLabel index="01" text="Proyectos destacados" />
         <a class="section-link link-anim" href="/proyectos/">todos los proyectos →</a>
       </div>
-      <div class="grid-projects">
-        {destacados.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
+      <div class="featured">
+        {principal && (
+          <article class="feature">
+            {principal.data.image && (
+              <figure class="feature-media">
+                <img
+                  src={principal.data.image}
+                  alt={principal.data.title}
+                  width="900"
+                  height="507"
+                  loading="eager"
+                />
+              </figure>
+            )}
+            <div class="feature-body">
+              <p class="card-top">
+                <span class="card-cat">{principal.data.categoria}</span>
+                <span class="card-idx">01</span>
+              </p>
+              <h2 class="feature-title">
+                <a class="card-link link-anim" href={`/proyectos/${principal.id}/`}>
+                  {principal.data.title}
+                </a>
+              </h2>
+              {principal.data.subtitle && <p class="card-sub">{principal.data.subtitle}</p>}
+              <p class="feature-meta">
+                {principal.data.fecha}
+                {principal.data.estado && ` · ${principal.data.estado}`}
+              </p>
+              <p class="feature-cta">
+                <a class="cta-link" href={`/proyectos/${principal.id}/`}>ver proyecto →</a>
+              </p>
+            </div>
+          </article>
+        )}
+        <div class="featured-rest">
+          {resto.map((p, i) => <ProjectCard project={p} index={i + 2} image />)}
+        </div>
       </div>
     </div>
   </section>
@@ -113,24 +152,36 @@ const recientes = logros.slice(0, 4);
       <div class="section-head">
         <SectionLabel index="03" text="En directo" />
       </div>
-      <p class="masthead-lead">
-        Directos de desarrollo y de competición, con el hardware y el software del equipo
-        abiertos.
-      </p>
-      <div class="grid-links">
-        <a class="link-card" href="https://www.twitch.tv/oprobots" rel="me">
-          <span>
-            <span class="card-cat">twitch</span>
-            <span class="link-card-title">Directos de desarrollo y competición</span>
-          </span>
-          <span class="link-card-arrow" aria-hidden="true">↗</span>
+      <div class="channel">
+        <figure class="channel-logo">
+          <img
+            src="/images/opr_logo.webp"
+            alt="Logo de OPRobots"
+            width="560"
+            height="268"
+          />
+        </figure>
+        <div class="channel-body">
+          <h2 class="channel-title">Robótica de competición, en directo</h2>
+          <p class="channel-text">
+            En los directos hacemos divulgación de robótica de competición: enseñamos cómo
+            hacemos nuestros robots y resolvemos las dudas de quien nos ve, para animarle a
+            fabricar los suyos y elevar la escena en España y en los países de habla hispana.
+          </p>
+        </div>
+      </div>
+      <div class="rows">
+        <a class="row" href="https://www.twitch.tv/oprobots" rel="me">
+          <span class="row-name">twitch</span>
+          <span class="row-desc">directos de desarrollo y competición</span>
+          <span class="row-url">twitch.tv/oprobots</span>
+          <span class="row-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="link-card" href="https://www.youtube.com/@oprobots" rel="me">
-          <span>
-            <span class="card-cat">youtube</span>
-            <span class="link-card-title">VODs y clips del canal</span>
-          </span>
-          <span class="link-card-arrow" aria-hidden="true">↗</span>
+        <a class="row" href="https://www.youtube.com/@oprobots" rel="me">
+          <span class="row-name">youtube</span>
+          <span class="row-desc">VODs y clips del canal</span>
+          <span class="row-url">youtube.com/@oprobots</span>
+          <span class="row-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
