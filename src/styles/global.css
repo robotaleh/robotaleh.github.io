@@ -249,7 +249,6 @@ h3 {
 .masthead {
   position: relative;
   padding: clamp(3.5rem, 9vw, 6rem) 0 var(--section-space);
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
@@ -421,20 +420,39 @@ h3 {
   }
 }
 
-/* --- prompt de terminal (motivo) -------------------------------- */
+/* --- banda terminal (Monokai oscuro) ---------------------------- */
+
+.term-band {
+  --mk-bg: #272822;
+  --mk-green: #a6e22e;
+  --mk-cyan: #66d9ef;
+  --mk-fg: #f8f8f2;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: 1.2rem 0;
+  background: var(--mk-bg);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
 
 .term-prompt {
-  max-width: var(--maxw);
-  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
-  padding: 0 1.5rem;
+  margin: 0;
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: var(--fg-faint);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--mk-fg);
 }
 
 .term-user {
-  color: var(--green);
+  color: var(--mk-green);
+}
+
+.term-path {
+  color: var(--mk-cyan);
+}
+
+.term-sign {
+  font-weight: 700;
 }
 
 .term-cursor {
@@ -442,7 +460,7 @@ h3 {
   width: 0.5rem;
   height: 0.9em;
   margin-left: 0.35rem;
-  background: var(--green);
+  background: var(--mk-green);
   animation: blink 1.1s steps(1) infinite;
 }
 
