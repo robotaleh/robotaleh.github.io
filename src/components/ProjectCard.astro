@@ -6,19 +6,20 @@ interface Props {
   project: CollectionEntry<'projects'>;
   index?: number;
   image?: boolean;
+  feature?: boolean;
 }
 
-const { project, index = 0, image = false } = Astro.props;
+const { project, index = 0, image = false, feature = false } = Astro.props;
 const { title, subtitle, categoria, fecha, mock, image: imagePath } = project.data;
 ---
 
-<article class:list={['card', { 'card--media': image && imagePath }]}>
+<article class:list={['card', { 'card--media': image && imagePath }, { 'card--feature': feature }]}>
   {image && imagePath && (
     <img
       class="card-img"
       src={imagePath}
       alt={title}
-      loading="lazy"
+      loading={feature ? 'eager' : 'lazy'}
     />
   )}
   <div class="card-content">

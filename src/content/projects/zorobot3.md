@@ -5,6 +5,7 @@ categoria: micromouse
 fecha: 2022 — 2025
 estado: en competición
 destacado: true
+orden: 2
 mock: true
 repo: https://github.com/OPRobots/ZoroBot3
 image: '/images/zorobot3_01.webp'

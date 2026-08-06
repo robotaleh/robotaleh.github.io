@@ -18,6 +18,7 @@ const projects = defineCollection({
     fecha: z.string().optional(),
     estado: z.string().optional(),
     destacado: z.boolean().optional(),
+    orden: z.number().optional(),
     mock: z.boolean().optional(),
     image: z.string().optional(),
     video: z.string().optional(),

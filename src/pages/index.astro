@@ -3,8 +3,11 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import SectionLabel from '../components/SectionLabel.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import MockTag from '../components/MockTag.astro';
 
-const destacados = await getCollection('projects', ({ data }) => data.destacado === true);
+const destacados = (await getCollection('projects', ({ data }) => data.destacado === true)).sort(
+  (a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99)
+);
 
 const principal = destacados.find((p) => p.data.image);
 const resto = destacados.filter((p) => p !== principal);
@@ -89,41 +92,29 @@ const recientes = logros.slice(0, 4);
         <SectionLabel index="01" text="Proyectos destacados" />
         <a class="section-link" href="/proyectos/">todos los proyectos →</a>
       </div>
-      <div class="featured">
-        {principal && (
-          <article class="feature">
-            {principal.data.image && (
-              <figure class="feature-media">
-                <img
-                  src={principal.data.image}
-                  alt={principal.data.title}
-                  loading="eager"
-                />
-              </figure>
-            )}
-            <div class="feature-body">
-              <p class="card-top">
-                <span class="card-cat">{principal.data.categoria}</span>
-                <span class="card-idx">01</span>
-              </p>
-              <h2 class="feature-title">
-                <a class="card-link" href={`/proyectos/${principal.id}/`}>
-                  {principal.data.title}
-                </a>
-              </h2>
-              {principal.data.subtitle && <p class="card-sub">{principal.data.subtitle}</p>}
-              <p class="feature-meta">
-                {principal.data.fecha}
-                {principal.data.estado && ` · ${principal.data.estado}`}
-              </p>
-              <p class="feature-cta">
-                <a class="cta-link" href={`/proyectos/${principal.id}/`}>ver proyecto →</a>
-              </p>
-            </div>
-          </article>
-        )}
-        <div class="featured-rest">
-          {resto.map((p, i) => <ProjectCard project={p} index={i + 2} image />)}
+      <div class="featured-asym">
+        {principal && <ProjectCard project={principal} index={1} image feature />}
+        <div class="feature-side">
+          {resto.map((p, i) => (
+            <a class="side-row" href={`/proyectos/${p.id}/`}>
+              {p.data.image && (
+                <img class="side-img" src={p.data.image} alt={p.data.title} loading="lazy" />
+              )}
+              <span class="side-body">
+                <span class="card-top">
+                  <span class="card-cat">{p.data.categoria}</span>
+                  <span class="card-idx">{String(i + 2).padStart(2, '0')}</span>
+                </span>
+                <span class="side-title">{p.data.title}</span>
+                {p.data.subtitle && <span class="side-sub">{p.data.subtitle}</span>}
+                <span class="side-foot">
+                  {p.data.fecha && <span class="card-date">{p.data.fecha}</span>}
+                  {p.data.mock && <MockTag />}
+                </span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
         </div>
       </div>
     </div>

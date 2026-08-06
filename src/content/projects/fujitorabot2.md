@@ -5,6 +5,7 @@ categoria: robotracer
 fecha: 2023 — 2025
 estado: en competición
 destacado: true
+orden: 1
 mock: true
 repo: https://github.com/OPRobots/FujitoraBot2
 image: '/images/fujitorabot2_01.webp'
