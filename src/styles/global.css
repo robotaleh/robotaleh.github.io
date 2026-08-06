@@ -378,10 +378,13 @@ h3 {
 @media (max-width: 760px) {
   .masthead-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
   .portrait {
-    max-width: 22rem;
+    order: -1;
+    max-width: 14rem;
+    margin: 0 auto 0.5rem;
   }
 }
 
