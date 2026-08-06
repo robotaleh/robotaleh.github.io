@@ -427,7 +427,8 @@ h3 {
   --mk-green: #a6e22e;
   --mk-cyan: #66d9ef;
   --mk-fg: #f8f8f2;
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+  max-width: var(--maxw);
+  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
   padding: 1.2rem 0;
   background: var(--mk-bg);
   border-top: 1px solid var(--line);
