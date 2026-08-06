@@ -1,4 +1,12 @@
 ---
+const path = Astro.url.pathname;
+
+const items = [
+  { href: '/proyectos/', label: 'Proyectos' },
+  { href: '/logros/', label: 'Logros' },
+  { href: '/stream/', label: 'Stream' },
+  { href: '/acerca/', label: 'Acerca' },
+];
 ---
 
 <header class="site-header">
@@ -10,10 +18,16 @@
     </a>
     <nav aria-label="Principal">
       <ul class="nav">
-        <li><a href="/proyectos/">Proyectos</a></li>
-        <li><a href="/logros/">Logros</a></li>
-        <li><a href="/stream/">Stream</a></li>
-        <li><a href="/acerca/">Acerca</a></li>
+        {items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class={path.startsWith(item.href) ? 'link-anim active' : 'link-anim'}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>

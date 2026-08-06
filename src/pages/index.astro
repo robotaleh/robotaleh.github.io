@@ -21,16 +21,34 @@ const recientes = logros.slice(0, 4);
 >
   <header class="masthead">
     <div class="wrap">
-      <p class="label">robotaleh — desarrollador backend · streamer</p>
-      <h1 class="masthead-title">
-        Software para robots que compiten, <em>con datos detrás.</em>
-      </h1>
-      <p class="masthead-lead">
-        Desarrollo el software de nuestros robots de competición — siguelíneas, micromouse y
-        robotracer — y las herramientas del directo: guardado de VOD, clips y overlay de chat.
-        Esto es el registro de lo que hacemos, con resultados y sin relleno.
-      </p>
-      <p class="masthead-lines">vigo, españa — OPRobots · desde 2017</p>
+      <div class="masthead-grid">
+        <div>
+          <p class="label">robotaleh — desarrollador backend · streamer</p>
+          <h1 class="masthead-title">
+            Software para robots que compiten, <em>con datos detrás.</em>
+          </h1>
+          <p class="masthead-lead">
+            Desarrollo el software de nuestros robots de competición — siguelíneas, micromouse y
+            robotracer — y las herramientas del directo: guardado de VOD, clips y overlay de
+            chat. Esto es el registro de lo que hacemos, con resultados y sin relleno.
+          </p>
+          <!-- TODO propietario: sustituir por una línea real de estado actual -->
+          <p class="now-line">
+            <span class="now-dot" aria-hidden="true"></span>
+            <span>ahora → dando los últimos retoques a este sitio</span>
+          </p>
+          <p class="masthead-lines">vigo, españa — OPRobots · desde 2017</p>
+        </div>
+        <figure class="portrait">
+          <img
+            src="/images/retrato.webp"
+            alt="retrato de robotaleh"
+            width="512"
+            height="512"
+          />
+          <figcaption class="media-cap">fig. 01 — robotaleh</figcaption>
+        </figure>
+      </div>
       <div class="stats">
         <div class="stat">
           <span class="stat-num">2017</span>
@@ -49,17 +67,19 @@ const recientes = logros.slice(0, 4);
           <span class="stat-desc">título: siguelíneas más rápido de España</span>
         </div>
       </div>
+      <p class="data-note">datos: oprobots.org</p>
     </div>
+    <div class="track" aria-hidden="true"></div>
   </header>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
         <SectionLabel index="01" text="Proyectos destacados" />
-        <a class="section-link" href="/proyectos/">todos los proyectos →</a>
+        <a class="section-link link-anim" href="/proyectos/">todos los proyectos →</a>
       </div>
       <div class="grid-projects">
-        {destacados.map((p) => <ProjectCard project={p} />)}
+        {destacados.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
       </div>
     </div>
   </section>
@@ -68,7 +88,7 @@ const recientes = logros.slice(0, 4);
     <div class="wrap">
       <div class="section-head">
         <SectionLabel index="02" text="En la pista" />
-        <a class="section-link" href="/logros/">todos los logros →</a>
+        <a class="section-link link-anim" href="/logros/">todos los logros →</a>
       </div>
       <ul class="timeline">
         {recientes.map((l) => (
@@ -94,13 +114,25 @@ const recientes = logros.slice(0, 4);
         <SectionLabel index="03" text="En directo" />
       </div>
       <p class="masthead-lead">
-        Directos de desarrollo y de competición con el equipo, y herramientas propias para el
-        flujo del directo.
+        Directos de desarrollo y de competición, con el hardware y el software del equipo
+        abiertos.
       </p>
-      <p>
-        <a class="btn" href="https://www.twitch.tv/oprobots" rel="me">twitch ↗</a>{' '}
-        <a class="btn" href="https://www.youtube.com/@oprobots" rel="me">youtube ↗</a>
-      </p>
+      <div class="grid-links">
+        <a class="link-card" href="https://www.twitch.tv/oprobots" rel="me">
+          <span>
+            <span class="card-cat">twitch</span>
+            <span class="link-card-title">Directos de desarrollo y competición</span>
+          </span>
+          <span class="link-card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/@oprobots" rel="me">
+          <span>
+            <span class="card-cat">youtube</span>
+            <span class="link-card-title">VODs y clips del canal</span>
+          </span>
+          <span class="link-card-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 </Base>

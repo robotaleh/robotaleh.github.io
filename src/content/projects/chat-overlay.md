@@ -6,7 +6,6 @@ fecha: '2025'
 estado: en uso
 destacado: true
 mock: true
-image: chat-overlay_01.webp
 tags:
   - OBS
   - overlay

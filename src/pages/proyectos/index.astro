@@ -1,11 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import SectionLabel from '../../components/SectionLabel.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) =>
   (b.data.fecha ?? '').localeCompare(a.data.fecha ?? '')
 );
+
+const ordenCategorias = ['robotracer', 'micromouse', 'line follower', 'minisumo', 'herramienta stream', 'otros'];
+
+const grupos = ordenCategorias
+  .map((cat) => ({ cat, items: projects.filter((p) => p.data.categoria === cat) }))
+  .filter((g) => g.items.length > 0);
 ---
 
 <Base
@@ -22,11 +29,16 @@ const projects = (await getCollection('projects')).sort((a, b) =>
       </p>
     </div>
   </header>
-  <section class="section">
-    <div class="wrap">
-      <div class="grid-projects">
-        {projects.map((p) => <ProjectCard project={p} />)}
+  {grupos.map((grupo, gi) => (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head group-head">
+          <SectionLabel index={String(gi + 1).padStart(2, '0')} text={grupo.cat} />
+        </div>
+        <div class="grid-projects">
+          {grupo.items.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
 </Base>

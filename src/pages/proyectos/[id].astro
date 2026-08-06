@@ -4,7 +4,6 @@ import { getCollection, render } from 'astro:content';
 import MockTag from '../../components/MockTag.astro';
 import ResultsTable from '../../components/ResultsTable.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
-import FigurePlaceholder from '../../components/FigurePlaceholder.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -50,7 +49,10 @@ const {
         {video ? (
           <YouTubeEmbed id={video} caption={subtitle} />
         ) : image ? (
-          <FigurePlaceholder name={image} caption={subtitle} />
+          <figure class="media">
+            <img src={image} alt={title} class="media-img" />
+            {subtitle && <figcaption class="media-cap">{subtitle}</figcaption>}
+          </figure>
         ) : null}
         <div class="prose">
           <Content />

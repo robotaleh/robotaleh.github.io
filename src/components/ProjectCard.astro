@@ -4,20 +4,24 @@ import MockTag from './MockTag.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  index?: number;
 }
 
-const { project } = Astro.props;
+const { project, index = 0 } = Astro.props;
 const { title, subtitle, categoria, fecha, mock } = project.data;
 ---
 
 <article class="card">
-  <p class="card-cat">
-    {categoria}
-    {mock && <MockTag />}
+  <p class="card-top">
+    <span class="card-cat">{categoria}</span>
+    {index > 0 && <span class="card-idx">{String(index).padStart(2, '0')}</span>}
   </p>
   <h2 class="card-title">
-    <a class="card-link" href={`/proyectos/${project.id}/`}>{title}</a>
+    <a class="card-link link-anim" href={`/proyectos/${project.id}/`}>{title}</a>
   </h2>
   {subtitle && <p class="card-sub">{subtitle}</p>}
-  {fecha && <p class="card-date">{fecha}</p>}
+  <p class="card-foot">
+    {fecha && <span class="card-date">{fecha}</span>}
+    {mock && <MockTag />}
+  </p>
 </article>
