@@ -321,6 +321,11 @@ h3 {
   font-size: 1.12rem;
 }
 
+.masthead-lead em {
+  font-style: italic;
+  color: var(--pink);
+}
+
 .masthead-lines {
   margin: 0.9rem 0 0;
   font-family: var(--mono);
