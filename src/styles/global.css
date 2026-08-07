@@ -299,6 +299,12 @@ h3 {
   grid-area: portrait;
 }
 
+@media (min-width: 64rem) {
+  .masthead-grid {
+    grid-template-columns: 1.55fr 0.7fr;
+  }
+}
+
 .masthead > .wrap > .label {
   margin-bottom: clamp(1rem, 2vw, 1.5rem);
   text-align: center;
@@ -1259,6 +1265,10 @@ table.results {
   letter-spacing: -0.02em;
   color: var(--colophon);
   user-select: none;
+}
+
+.colophon-mark .colophon-dot {
+  color: rgba(194, 24, 91, 0.25);
 }
 
 .colophon-byline {
