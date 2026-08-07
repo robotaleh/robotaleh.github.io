@@ -1150,6 +1150,89 @@ table.results {
   }
 }
 
+/* --- hoja de ruta ----------------------------------------------- */
+
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.route-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem 1fr auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1rem 0 1rem 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.route-item::before {
+  content: '';
+  position: absolute;
+  top: 1.4rem;
+  bottom: 0;
+  left: 0.5rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.route-item::after {
+  content: '';
+  position: absolute;
+  top: 1.4rem;
+  left: calc(0.5rem - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.route-stop {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+.route-year {
+  font-weight: 400;
+  color: var(--fg-faint);
+}
+
+.route-event {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.route-result {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .route-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    align-items: start;
+  }
+
+  .route-result {
+    text-align: left;
+  }
+}
+
 /* --- botones / enlaces de acción ------------------------------- */
 
 .btn {

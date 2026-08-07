@@ -2,5 +2,6 @@
   "titulo": "All Japan Micromouse & Robotrace Contest",
   "tipo": "internacional",
   "lugar": "Japón",
-  "detalle": "Participación en el campeonato japonés de micromouse y robotrace."
+  "detalle": "Invitados a competir representando a España.",
+  "orden": 5
 }
