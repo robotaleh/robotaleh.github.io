@@ -1164,29 +1164,37 @@ table.results {
   grid-template-columns: 8.5rem 1fr auto;
   gap: 1.5rem;
   align-items: baseline;
-  padding: 1rem 0 1rem 2.25rem;
-  border-bottom: 1px solid var(--line);
+  padding: 1.5rem 0 1.5rem 2.25rem;
 }
 
 .route-item::before {
   content: '';
   position: absolute;
-  top: 1.4rem;
+  top: 0;
   bottom: 0;
   left: 0.5rem;
   width: 1px;
   background: var(--line);
 }
 
+.route-item:first-child::before {
+  top: 50%;
+}
+
+.route-item:last-child::before {
+  bottom: 50%;
+}
+
 .route-item::after {
   content: '';
   position: absolute;
-  top: 1.4rem;
+  top: 50%;
   left: calc(0.5rem - 3px);
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--green);
+  transform: translateY(-50%);
 }
 
 .route-stop {
@@ -1226,6 +1234,20 @@ table.results {
     grid-template-columns: 1fr;
     gap: 0.35rem;
     align-items: start;
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .route-item::before,
+  .route-item:first-child::before,
+  .route-item:last-child::before {
+    top: 0;
+    bottom: 0;
+  }
+
+  .route-item::after {
+    top: 1.45rem;
+    transform: none;
   }
 
   .route-result {
