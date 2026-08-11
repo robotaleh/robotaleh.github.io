@@ -21,7 +21,6 @@ const projects = defineCollection({
     orden: z.number().optional(),
     mock: z.boolean().optional(),
     image: z.string().optional(),
-    image_detail: z.string().optional(),
     video: z.string().optional(),
     repo: z.string().optional(),
     tags: z.array(z.string()).optional(),

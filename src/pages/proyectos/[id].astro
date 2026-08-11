@@ -20,7 +20,6 @@ const {
   estado,
   mock,
   image,
-  image_detail,
   video,
   repo,
   tags,
@@ -40,8 +39,8 @@ const {
         <div class="project-meta">
           {mock && <MockTag />}
           {fecha && <span>{fecha}</span>}
-          {estado && <span>estado: {estado}</span>}
-          {tags && <span>stack: {tags.join(' · ')}</span>}
+          {estado && <span>{estado}</span>}
+          {tags && <span>{tags.join(' · ')}</span>}
         </div>
       </div>
     </header>
@@ -49,9 +48,9 @@ const {
       <div class="wrap">
         {video ? (
           <YouTubeEmbed id={video} caption={subtitle} />
-        ) : image_detail || image ? (
+        ) : image ? (
           <figure class="media">
-            <img src={image_detail || image} alt={title} class="media-img" />
+            <img src={image} alt={title} class="media-img" />
             {subtitle && <figcaption class="media-cap">{subtitle}</figcaption>}
           </figure>
         ) : null}

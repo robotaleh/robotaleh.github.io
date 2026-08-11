@@ -1085,7 +1085,7 @@ table.results {
 /* --- cuerpo markdown (proyecto) ------------------------------- */
 
 .prose {
-  max-width: 46rem;
+  max-width: none;
 }
 
 .prose h2 {
@@ -1102,6 +1102,15 @@ table.results {
   left: 0;
   width: 2.5rem;
   border-top: 3px solid var(--green);
+}
+
+.prose > h2:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.prose > h2:first-child::before {
+  display: none;
 }
 
 .prose p,
@@ -1122,6 +1131,58 @@ table.results {
   font-style: italic;
 }
 
+/* --- feature (texto y figura en dos columnas) ------------------- */
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  margin: clamp(2rem, 4vw, 3rem) 0;
+}
+
+.feature--rev .feature-media {
+  order: 2;
+}
+
+.feature-media {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-media figcaption {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fg-faint);
+}
+
+.feature-text p {
+  color: var(--fg-soft);
+}
+
+.feature-text strong {
+  color: var(--fg);
+}
+
+@media (max-width: 760px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .feature--rev .feature-media {
+    order: 0;
+  }
+}
+
 /* --- media (figura / vídeo) ------------------------------------ */
 
 .media {
@@ -1133,8 +1194,7 @@ table.results {
 .media img {
   display: block;
   width: 100%;
-  max-height: 75vh;
-  object-fit: contain;
+  height: auto;
 }
 
 .media iframe {
@@ -1158,14 +1218,19 @@ table.results {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1.4rem;
-  margin: 0 0 2.5rem;
-  padding: 0.9rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 0.4rem 0;
+  margin: 1.5rem 0 2.5rem;
   font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--fg-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.project-meta > * + *::before {
+  content: '·';
+  margin-right: 1.4rem;
+  color: var(--green);
 }
 
 .project-subtitle {
@@ -1411,6 +1476,7 @@ table.results {
 /* cabecera de página de proyecto */
 .project-head {
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 0;
 }
 
 .project-head .project-meta {
@@ -1418,7 +1484,7 @@ table.results {
 }
 
 .project-body {
-  padding: var(--section-space) 0 0;
+  padding: clamp(0.75rem, 1.5vw, 1.5rem) 0 0;
 }
 
 /* --- grupos de categorías (proyectos) --------------------------- */
