@@ -753,6 +753,16 @@ h3 {
   margin: 0;
 }
 
+.mosaic-tile--cta .mosaic-title {
+  color: var(--fg);
+}
+
+.mosaic-tile--cta .card-cat,
+.mosaic-tile--cta .card-idx,
+.mosaic-tile--cta .card-date {
+  color: var(--fg-faint);
+}
+
 .mosaic-tile--cta:hover .row-arrow {
   transform: translate(2px, -2px);
 }
