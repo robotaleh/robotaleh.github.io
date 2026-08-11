@@ -45,7 +45,7 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
           </p>
           <p class="masthead-lines">vigo, españa — OPRobots</p>
         </div>
-        <figure class="portrait">
+        <figure class="portrait corner">
           <img
             src="/images/retrato.webp"
             alt="retrato de robotaleh"
@@ -104,7 +104,7 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
       <div class="mosaic">
         {destacados.map((p, i) => (
           <a
-            class:list={['mosaic-tile', { 'mosaic-tile--wide': i === 0 }]}
+            class:list={['mosaic-tile', 'corner', 'corner--inset', { 'mosaic-tile--wide': i === 0 }]}
             href={`/proyectos/${p.id}/`}
           >
             {p.data.image && (
@@ -181,7 +181,7 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
         <SectionLabel index="03" text="En directo" />
         <a class="section-link" href="/stream/">herramientas del directo →</a>
       </div>
-      <div class="channel">
+      <div class="live-head">
         <figure class="channel-logo">
           <img
             src="/images/opr_logo.webp"
@@ -197,33 +197,35 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
             hacemos nuestros robots y resolvemos las dudas de quien nos ve, para animarle a
             fabricar los suyos y elevar la escena en España y en los países de habla hispana.
           </p>
+          <p class="live-links">
+            <a href="https://www.twitch.tv/oprobots" rel="me">twitch.tv/oprobots ↗</a>
+            <span class="live-links-sep" aria-hidden="true">·</span>
+            <a href="https://www.youtube.com/@oprobots" rel="me">youtube.com/@oprobots ↗</a>
+          </p>
         </div>
       </div>
-      <div class="rows">
-        <a class="row" href="https://www.twitch.tv/oprobots" rel="me">
-          <span class="row-name">twitch</span>
-          <span class="row-desc">directos de desarrollo y competición</span>
-          <span class="row-url">twitch.tv/oprobots</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="row" href="https://www.youtube.com/@oprobots" rel="me">
-          <span class="row-name">youtube</span>
-          <span class="row-desc">repeticiones y clips del canal</span>
-          <span class="row-url">youtube.com/@oprobots</span>
-          <span class="row-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="rows rows-tools">
-        <p class="label">herramientas del directo</p>
-        {herramientas.map((h) => (
-          <a class="row" href={`/proyectos/${h.id}/`}>
-            <span class="row-name">{h.data.title}</span>
-            <span class="row-desc">{h.data.subtitle}</span>
-            {h.data.estado && <span class="row-url">{h.data.estado}</span>}
-            <span class="row-arrow" aria-hidden="true">↗</span>
-          </a>
+      <ul class="shots">
+        {herramientas.map((h, i) => (
+          <li class="shot">
+            <a class="shot-link" href={`/proyectos/${h.id}/`}>
+              {h.data.image ? (
+                <figure class="shot-media corner corner--inset">
+                  <img src={h.data.image} alt={h.data.title} loading="lazy" />
+                </figure>
+              ) : (
+                <div class="shot-media shot-media--ghost corner corner--inset">
+                  <span>{h.data.title}</span>
+                </div>
+              )}
+              <p class="shot-cap">
+                <span class="shot-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span class="shot-name">{h.data.title}</span>
+                {h.data.estado && <span class="shot-state">{h.data.estado}</span>}
+              </p>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 </Base>

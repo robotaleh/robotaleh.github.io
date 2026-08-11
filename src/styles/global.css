@@ -374,21 +374,9 @@ h3 {
 
 /* retrato como figura de memoria técnica */
 .portrait {
-  position: relative;
   margin: 0.3rem 0 0;
   border: 1px solid var(--line-strong);
   background: var(--bg-soft);
-}
-
-.portrait::after {
-  content: '';
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  width: 1.2rem;
-  height: 1.2rem;
-  border-top: 3px solid var(--green);
-  border-right: 3px solid var(--green);
 }
 
 .portrait img {
@@ -546,6 +534,29 @@ h3 {
   100% {
     opacity: 0;
   }
+}
+
+/* --- esquina de figura (firma visual) --------------------------- */
+
+.corner {
+  position: relative;
+}
+
+.corner::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-top: 3px solid var(--green);
+  border-right: 3px solid var(--green);
+  z-index: 2;
+}
+
+.corner--inset::after {
+  top: 0;
+  right: 0;
 }
 
 /* --- secciones ------------------------------------------------ */
@@ -788,6 +799,10 @@ h3 {
   margin: 0;
 }
 
+.mosaic-tile:not(.mosaic-tile--cta) .mosaic-meta {
+  padding-right: 1.6rem;
+}
+
 .mosaic-cap .card-cat,
 .mosaic-cap .card-idx {
   color: rgba(250, 249, 245, 0.75);
@@ -901,14 +916,13 @@ h3 {
   }
 }
 
-/* --- bloque de canal (directo) -------------------------------- */
+/* --- ficha de canal (directo) ---------------------------------- */
 
-.channel {
+.live-head {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
   align-items: center;
-  margin-bottom: 2rem;
 }
 
 .channel-logo {
@@ -917,7 +931,7 @@ h3 {
 
 .channel-logo img {
   display: block;
-  max-width: 12rem;
+  max-width: 9rem;
   height: auto;
 }
 
@@ -932,75 +946,104 @@ h3 {
   color: var(--fg-soft);
 }
 
-@media (max-width: 640px) {
-  .channel {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* --- filas de plataformas -------------------------------------- */
-
-.rows {
-  border-top: 1px solid var(--line);
-}
-
-.row {
+.live-links {
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.4rem 1.1rem;
-  padding: 1.05rem 0.4rem;
-  border-bottom: 1px solid var(--line);
-  transition:
-    background 0.2s ease,
-    padding-left 0.2s ease;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 1rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
 }
 
-.row:hover {
-  background: var(--bg-soft);
-  padding-left: 0.9rem;
+.live-links-sep {
+  color: var(--line-strong);
+}
+
+/* --- tira de capturas (herramientas del directo) --------------- */
+
+.shots {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+}
+
+.shot-link {
+  display: block;
   text-decoration: none;
 }
 
-.row-name {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--green-strong);
+.shot-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.2s ease;
 }
 
-.row-desc {
-  flex: 1;
+.shot-link:hover .shot-media {
+  border-color: var(--green);
+}
+
+.shot-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shot-media--ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.shot-media--ghost span {
   font-family: var(--display);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--fg-faint);
+  text-align: center;
+}
+
+.shot-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.shot-idx {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.shot-name {
+  flex: 1;
   color: var(--fg);
 }
 
-.row-url {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+.shot-state {
   color: var(--fg-faint);
 }
 
-.row-arrow {
-  font-family: var(--mono);
-  font-size: 1rem;
-  color: var(--green);
-  transition: transform 0.2s ease;
-}
+@media (max-width: 640px) {
+  .live-head {
+    grid-template-columns: 1fr;
+  }
 
-.row:hover .row-arrow {
-  transform: translate(2px, -2px);
-}
-
-.rows-tools {
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-
-.rows-tools .label {
-  margin: 0.9rem 0.4rem 0;
+  .shots {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- tabla de resultados -------------------------------------- */
