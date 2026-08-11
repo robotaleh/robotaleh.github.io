@@ -9,6 +9,7 @@ orden: 3
 mock: true
 repo: https://github.com/OPRobots/IRTimer
 image: '/images/irtimer_01.webp'
+image_detail: '/images/irtimer_01_squared.webp'
 tags:
   - ESP32
   - interfaz web

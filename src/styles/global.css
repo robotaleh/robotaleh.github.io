@@ -1133,7 +1133,8 @@ table.results {
 .media img {
   display: block;
   width: 100%;
-  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
 }
 
 .media iframe {

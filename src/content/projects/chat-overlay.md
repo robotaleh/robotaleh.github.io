@@ -1,10 +1,11 @@
 ---
-title: Chat Overlay
+title: StreamHUD
 subtitle: Chat translúcido y clickthrough para OBS
 categoria: herramienta stream
 fecha: '2025'
 estado: en uso
 mock: true
+image: '/images/streamhud_01.webp'
 tags:
   - OBS
   - overlay

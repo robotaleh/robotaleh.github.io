@@ -5,6 +5,7 @@ categoria: herramienta stream
 fecha: '2025'
 estado: en uso
 mock: true
+image: '/images/streamflow_01.webp'
 tags:
   - Twitch
   - automatización

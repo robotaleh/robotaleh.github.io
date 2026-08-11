@@ -20,6 +20,7 @@ const {
   estado,
   mock,
   image,
+  image_detail,
   video,
   repo,
   tags,
@@ -48,9 +49,9 @@ const {
       <div class="wrap">
         {video ? (
           <YouTubeEmbed id={video} caption={subtitle} />
-        ) : image ? (
+        ) : image_detail || image ? (
           <figure class="media">
-            <img src={image} alt={title} class="media-img" />
+            <img src={image_detail || image} alt={title} class="media-img" />
             {subtitle && <figcaption class="media-cap">{subtitle}</figcaption>}
           </figure>
         ) : null}
