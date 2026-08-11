@@ -4,9 +4,13 @@ import { getCollection } from 'astro:content';
 import SectionLabel from '../components/SectionLabel.astro';
 import MockTag from '../components/MockTag.astro';
 
-const destacados = (await getCollection('projects', ({ data }) => data.destacado === true)).sort(
-  (a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99)
-);
+const destacados = (
+  await getCollection('projects', ({ data }) => data.destacado === true && data.categoria !== 'herramienta stream')
+).sort((a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99));
+
+const herramientas = (
+  await getCollection('projects', ({ data }) => data.categoria === 'herramienta stream')
+).sort((a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99));
 
 const logros = (await getCollection('logros')).sort(
   (a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99)
@@ -94,7 +98,7 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <SectionLabel index="01" text="Proyectos destacados" />
+        <SectionLabel index="01" text="Robots de competición" />
         <a class="section-link" href="/proyectos/">todos los proyectos →</a>
       </div>
       <div class="mosaic">
@@ -129,6 +133,17 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
             </div>
           </a>
         ))}
+        <a class="mosaic-tile mosaic-tile--cta" href="/proyectos/">
+          <p class="mosaic-meta">
+            <span class="card-cat">ver todo</span>
+            <span class="card-idx">03</span>
+          </p>
+          <h2 class="mosaic-title">Proyectos y herramientas</h2>
+          <p class="mosaic-foot">
+            <span class="card-date">todas las categorías</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </p>
+        </a>
       </div>
     </div>
   </section>
@@ -181,8 +196,6 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
             En los directos hacemos divulgación de robótica de competición: enseñamos cómo
             hacemos nuestros robots y resolvemos las dudas de quien nos ve, para animarle a
             fabricar los suyos y elevar la escena en España y en los países de habla hispana.
-            Todo el flujo del directo — VOD, clips y overlay — corre sobre herramientas
-            propias, abiertas en GitHub.
           </p>
         </div>
       </div>
@@ -199,6 +212,17 @@ const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
           <span class="row-url">youtube.com/@oprobots</span>
           <span class="row-arrow" aria-hidden="true">↗</span>
         </a>
+      </div>
+      <div class="rows rows-tools">
+        <p class="label">herramientas del directo</p>
+        {herramientas.map((h) => (
+          <a class="row" href={`/proyectos/${h.id}/`}>
+            <span class="row-name">{h.data.title}</span>
+            <span class="row-desc">{h.data.subtitle}</span>
+            {h.data.estado && <span class="row-url">{h.data.estado}</span>}
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

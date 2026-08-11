@@ -734,6 +734,29 @@ h3 {
   filter: brightness(0.92) saturate(0.95);
 }
 
+.mosaic-tile--cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  padding: 1.4rem;
+  transition: border-color 0.2s ease;
+}
+
+.mosaic-tile--cta:hover {
+  border-color: var(--green);
+}
+
+.mosaic-tile--cta .mosaic-title,
+.mosaic-tile--cta .mosaic-foot {
+  margin: 0;
+}
+
+.mosaic-tile--cta:hover .row-arrow {
+  transform: translate(2px, -2px);
+}
+
 .mosaic-cap {
   position: absolute;
   inset: 0;
@@ -960,6 +983,14 @@ h3 {
 
 .row:hover .row-arrow {
   transform: translate(2px, -2px);
+}
+
+.rows-tools {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.rows-tools .label {
+  margin: 0.9rem 0.4rem 0;
 }
 
 /* --- tabla de resultados -------------------------------------- */

@@ -2,27 +2,11 @@
 import Base from '../layouts/Base.astro';
 import MockTag from '../components/MockTag.astro';
 import SectionLabel from '../components/SectionLabel.astro';
+import { getCollection } from 'astro:content';
 
-const herramientas = [
-  {
-    titulo: 'Guardado de VOD',
-    descripcion:
-      'Descarga y archivado automático de los VODs del directo al terminar la retransmisión, para no perder material.',
-    estado: 'en uso',
-  },
-  {
-    titulo: 'Generador de clips',
-    descripcion:
-      'Recorte y exportación de clips a partir de los VODs guardados, sin interrumpir el directo.',
-    estado: 'en uso',
-  },
-  {
-    titulo: 'Overlay de chat clickthrough',
-    descripcion:
-      'Chat translúcido en pantalla con clickthrough, integrable en OBS sin captura de ventana.',
-    estado: 'en uso',
-  },
-];
+const herramientas = (
+  await getCollection('projects', ({ data }) => data.categoria === 'herramienta stream')
+).sort((a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99));
 ---
 
 <Base
@@ -59,9 +43,11 @@ const herramientas = [
               <span class="timeline-tag nac">herramienta</span>
             </div>
             <div>
-              <h2 class="timeline-title">{h.titulo}{' '}<MockTag /></h2>
-              <p class="timeline-detail">{h.descripcion}</p>
-              <p class="timeline-place">estado: {h.estado}</p>
+              <h2 class="timeline-title">
+                <a href={`/proyectos/${h.id}/`}>{h.data.title}</a>{' '}<MockTag />
+              </h2>
+              {h.data.subtitle && <p class="timeline-detail">{h.data.subtitle}</p>}
+              {h.data.estado && <p class="timeline-place">estado: {h.data.estado}</p>}
             </div>
           </article>
         ))}
