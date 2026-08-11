@@ -71,7 +71,7 @@
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --maxw: 64rem;
-  --section-space: clamp(3.5rem, 7vw, 5.5rem);
+  --section-space: clamp(2.75rem, 5vw, 4rem);
 }
 
 *,
@@ -257,7 +257,7 @@ h3 {
 
 .masthead {
   position: relative;
-  padding: clamp(3.5rem, 9vw, 6rem) 0 var(--section-space);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 var(--section-space);
   overflow: hidden;
 }
 
@@ -470,20 +470,20 @@ h3 {
   }
 }
 
-/* --- banda terminal (Monokai oscuro) ---------------------------- */
+/* --- banda terminal (Monokai claro) ----------------------------- */
 
 .term-band {
-  --mk-green: #a6e22e;
-  --mk-cyan: #66d9ef;
-  --mk-pink: #f92672;
-  --mk-orange: #fd971f;
-  --mk-fg: #f8f8f2;
+  --term-green: var(--green);
+  --term-cyan: #0e7490;
+  --term-pink: var(--pink);
+  --term-orange: #b45309;
+  --term-fg: var(--fg-soft);
   max-width: var(--maxw);
-  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+  margin: var(--section-space) auto 0;
   padding: 1.2rem 0;
-  background: rgba(46, 42, 36, 0.7);
-  border-top: 1px solid rgba(248, 248, 242, 0.09);
-  border-bottom: 1px solid rgba(248, 248, 242, 0.09);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .term-prompt {
@@ -492,23 +492,23 @@ h3 {
   font-size: 0.8rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: var(--mk-fg);
+  color: var(--term-fg);
 }
 
 .term-user {
-  color: var(--mk-green);
+  color: var(--term-green);
 }
 
 .term-at {
-  color: var(--mk-pink);
+  color: var(--term-pink);
 }
 
 .term-host {
-  color: var(--mk-orange);
+  color: var(--term-orange);
 }
 
 .term-path {
-  color: var(--mk-cyan);
+  color: var(--term-cyan);
 }
 
 .term-sign {
@@ -520,7 +520,7 @@ h3 {
   width: 0.5rem;
   height: 0.9em;
   margin-left: 0.35rem;
-  background: var(--mk-green);
+  background: var(--term-green);
   animation: blink 1.1s steps(1) infinite;
 }
 
