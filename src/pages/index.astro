@@ -11,6 +11,8 @@ const destacados = (await getCollection('projects', ({ data }) => data.destacado
 const logros = (await getCollection('logros')).sort(
   (a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99)
 );
+
+const paises = new Set(logros.map((l) => l.data.lugar).filter(Boolean)).size;
 ---
 
 <Base
@@ -148,7 +150,13 @@ const logros = (await getCollection('logros')).sort(
             {l.data.detalle && <p class="route-result">{l.data.detalle}</p>}
           </li>
         ))}
+        <li class="route-item route-next">
+          <span class="route-stop">Japón</span>
+          <h2 class="route-event">siguiente parada</h2>
+          <p class="route-result">en preparación</p>
+        </li>
       </ul>
+      <p class="route-summary">{logros.length} hitos · {paises} países · 2017 → hoy</p>
     </div>
   </section>
 
@@ -156,6 +164,7 @@ const logros = (await getCollection('logros')).sort(
     <div class="wrap">
       <div class="section-head">
         <SectionLabel index="03" text="En directo" />
+        <a class="section-link" href="/stream/">herramientas del directo →</a>
       </div>
       <div class="channel">
         <figure class="channel-logo">
@@ -172,6 +181,8 @@ const logros = (await getCollection('logros')).sort(
             En los directos hacemos divulgación de robótica de competición: enseñamos cómo
             hacemos nuestros robots y resolvemos las dudas de quien nos ve, para animarle a
             fabricar los suyos y elevar la escena en España y en los países de habla hispana.
+            Todo el flujo del directo — VOD, clips y overlay — corre sobre herramientas
+            propias, abiertas en GitHub.
           </p>
         </div>
       </div>

@@ -861,6 +861,11 @@ h3 {
     transition: none;
     transform: none;
   }
+
+  .now-dot,
+  .term-cursor {
+    animation: none;
+  }
 }
 
 /* --- bloque de canal (directo) -------------------------------- */
@@ -1195,6 +1200,32 @@ table.results {
   border-radius: 50%;
   background: var(--green);
   transform: translateY(-50%);
+}
+
+.route-item.route-next::before {
+  width: 0;
+  background: none;
+  border-left: 1px dashed var(--line-strong);
+}
+
+.route-item.route-next::after {
+  background: var(--bg);
+  border: 2px solid var(--green);
+}
+
+.route-item.route-next .route-event {
+  font-style: italic;
+  color: var(--fg-soft);
+}
+
+.route-summary {
+  margin: 1.5rem 0 0;
+  padding-left: 2.25rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
 }
 
 .route-stop {
