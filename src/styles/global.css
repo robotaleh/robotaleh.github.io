@@ -1173,6 +1173,50 @@ table.results {
   color: var(--fg);
 }
 
+/* --- datos clave (eco del bloque cred de la portada) ------------ */
+
+.spec {
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-kicker {
+  flex-shrink: 0;
+  width: 8.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-strong);
+}
+
+.spec-text {
+  font-family: var(--display);
+  font-size: 1.02rem;
+  color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .spec-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
 @media (max-width: 760px) {
   .feature {
     grid-template-columns: 1fr;
@@ -1210,6 +1254,40 @@ table.results {
   font-family: var(--mono);
   font-size: 0.72rem;
   color: var(--fg-faint);
+}
+
+.video {
+  margin: 0 0 2.5rem;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+
+.video .media-cap {
+  border-top-color: var(--line);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 2.5rem;
+}
+
+.video-grid .video {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- página de proyecto ---------------------------------------- */
