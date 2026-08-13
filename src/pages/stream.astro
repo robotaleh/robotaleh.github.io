@@ -44,7 +44,8 @@ const herramientas = (
             </div>
             <div>
               <h2 class="timeline-title">
-                <a href={`/proyectos/${h.id}/`}>{h.data.title}</a>{' '}<MockTag />
+                <a href={`/proyectos/${h.id}/`}>{h.data.title}</a>{' '}
+                {h.data.mock && <MockTag />}
               </h2>
               {h.data.subtitle && <p class="timeline-detail">{h.data.subtitle}</p>}
               {h.data.estado && <p class="timeline-place">estado: {h.data.estado}</p>}

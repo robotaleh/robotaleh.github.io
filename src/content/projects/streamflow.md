@@ -4,6 +4,8 @@ subtitle: Del directo al contenido — VODs archivados y clips con IA, revisados
 categoria: herramienta stream
 fecha: '2026'
 estado: en uso
+resultado: v1.3.1 — del directo al contenido
+resumen: "De cada directo sale contenido: el VOD se archiva con descripción generada por IA, un LLM local propone los mejores momentos y, con revisión desde el panel web, se publican en Shorts y TikTok."
 repo: https://github.com/robotaleh/StreamFlow
 image: '/images/streamflow_01.webp'
 image_detail: '/images/streamflow_04.webp'

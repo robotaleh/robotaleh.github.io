@@ -4,6 +4,8 @@ subtitle: Siguelíneas de competición — 24 sensores IR multiplexados, motores
 categoria: line follower
 fecha: 2023 — 2025
 estado: en competición
+resultado: 4,5 m/s · control 1000 Hz · 24 sensores
+resumen: "Un siguelíneas de competición que lee la pista entera con 24 sensores multiplexados y cierra el control a 1000 Hz para correr hasta 4,5 m/s con motores brushless de drone."
 destacado: true
 orden: 1
 repo: https://github.com/OPRobots/FujitoraBot2

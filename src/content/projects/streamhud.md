@@ -4,6 +4,8 @@ subtitle: HUD de widgets click-through para el directo — Qt6 y WebEngine sobre
 categoria: herramienta stream
 fecha: '2026'
 estado: en uso
+resultado: v0.1.0 · publicado en Flathub
+resumen: "El overlay del directo: widgets de webcam, chat y dashboards flotan sobre el escritorio sin colarse en la captura ni bloquear clics, editables al momento con F10."
 repo: https://github.com/robotaleh/StreamHUD
 image: '/images/streamhud_01.webp'
 image_detail: '/images/streamhud_02.webp'

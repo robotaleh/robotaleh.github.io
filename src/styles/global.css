@@ -564,11 +564,6 @@ h3 {
 
 .section {
   padding: var(--section-space) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.section:last-child {
-  border-bottom: none;
 }
 
 .section-head {
@@ -1543,7 +1538,6 @@ table.results {
 
 .page-head {
   padding: clamp(2.5rem, 6vw, 4.5rem) 0 var(--section-space);
-  border-bottom: 1px solid var(--line);
 }
 
 .page-head p {
@@ -1569,7 +1563,153 @@ table.results {
 /* --- grupos de categorías (proyectos) --------------------------- */
 
 .group-head {
-  margin: 0 0 1.6rem;
+  margin: 0 0 0.4rem;
+}
+
+.group-count {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--fg-faint);
+}
+
+.registry-stats {
+  margin: 1rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--green-strong);
+}
+
+/* --- registro editorial de proyectos ---------------------------- */
+
+.entries {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.entry--rev .entry-cover {
+  order: 2;
+}
+
+.entry-cover {
+  display: block;
+  overflow: hidden;
+}
+
+.entry-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.entry:hover .entry-img {
+  transform: scale(1.02);
+  filter: brightness(0.96) saturate(0.97);
+}
+
+.entry-body {
+  min-width: 0;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.entry-meta .entry-idx {
+  font-weight: 700;
+  color: var(--pink);
+}
+
+.reg-num {
+  color: var(--pink);
+}
+
+.entry-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+}
+
+.entry-sub {
+  max-width: 44ch;
+  margin: 0 0 1rem;
+  color: var(--fg-soft);
+}
+
+.entry-result {
+  margin: 0 0 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--green-strong);
+}
+
+.entry-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.entry-state {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fg-faint);
+}
+
+.entry-go {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  color: var(--green);
+  transition: transform 0.2s ease;
+}
+
+.entry:hover .entry-go,
+.entry:focus-within .entry-go {
+  transform: translateX(4px);
+}
+
+.entry-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 760px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .entry--rev .entry-cover {
+    order: 0;
+  }
 }
 
 /* --- pie ------------------------------------------------------- */

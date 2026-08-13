@@ -4,6 +4,8 @@ subtitle: Cronómetro de micromouse y siguelíneas con interfaz web para OBS
 categoria: herramienta stream
 fecha: '2025'
 estado: en uso
+resultado: una PCB · dos modos · cronos en directo
+resumen: "Una única PCB con dos modos — cronómetro de siguelíneas y sensor de pared de laberinto — que lleva los cronos en directo a la web y a OBS."
 destacado: true
 orden: 3
 repo: https://github.com/OPRobots/IRTimer

@@ -4,6 +4,8 @@ subtitle: Micromouse de competición — succión, encoders magnéticos y giros 
 categoria: micromouse
 fecha: 2022 — 2026
 estado: en competición
+resultado: 8 victorias · 0 segundos puestos
+resumen: "El micromouse del equipo: 8 victorias consecutivas entre 2023 y 2026 en España, Portugal y Rumanía, sin un solo segundo puesto."
 destacado: true
 orden: 2
 repo: https://github.com/OPRobots/ZoroBot3

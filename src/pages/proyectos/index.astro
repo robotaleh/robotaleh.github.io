@@ -1,18 +1,48 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import SectionLabel from '../../components/SectionLabel.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import MockTag from '../../components/MockTag.astro';
 
-const projects = (await getCollection('projects')).sort((a, b) =>
-  (b.data.fecha ?? '').localeCompare(a.data.fecha ?? '')
-);
+const projects = await getCollection('projects');
 
-const ordenCategorias = ['robotracer', 'micromouse', 'line follower', 'minisumo', 'herramienta stream', 'otros'];
+type Project = CollectionEntry<'projects'>;
 
-const grupos = ordenCategorias
-  .map((cat) => ({ cat, items: projects.filter((p) => p.data.categoria === cat) }))
+const sortProyectos = (a: Project, b: Project) =>
+  (b.data.destacado ? 1 : 0) - (a.data.destacado ? 1 : 0) ||
+  (a.data.orden ?? 99) - (b.data.orden ?? 99) ||
+  (b.data.fecha ?? '').localeCompare(a.data.fecha ?? '') ||
+  a.data.title.localeCompare(b.data.title);
+
+const dominios = [
+  {
+    label: 'Robots de competición',
+    cats: ['robotracer', 'micromouse', 'line follower', 'minisumo'],
+  },
+  {
+    label: 'En directo — herramientas',
+    cats: ['herramienta stream'],
+  },
+  {
+    label: 'Personales',
+    cats: ['otros'],
+  },
+];
+
+let idxGlobal = 0;
+const grupos = dominios
+  .map((d) => ({
+    d,
+    items: projects
+      .filter((p) => d.cats.includes(p.data.categoria))
+      .sort(sortProyectos),
+  }))
   .filter((g) => g.items.length > 0);
+
+const esRobot = (cat: string) => !['herramienta stream', 'otros'].includes(cat);
+const total = projects.length;
+const totalRobots = projects.filter((p) => esRobot(p.data.categoria)).length;
+const totalTools = projects.filter((p) => p.data.categoria === 'herramienta stream').length;
 ---
 
 <Base
@@ -27,16 +57,57 @@ const grupos = ordenCategorias
         Robots de competición y herramientas del directo. Cada proyecto: problema, solución y
         resultado medible.
       </p>
+      <p class="registry-stats">
+        <span class="reg-num">{total}</span> proyectos · <span class="reg-num">{totalRobots}</span>{' '}
+        robots · <span class="reg-num">{totalTools}</span> herramientas del directo
+      </p>
     </div>
   </header>
   {grupos.map((grupo, gi) => (
     <section class="section">
       <div class="wrap">
         <div class="section-head group-head">
-          <SectionLabel index={String(gi + 1).padStart(2, '0')} text={grupo.cat} />
+          <SectionLabel index={String(gi + 1).padStart(2, '0')} text={grupo.d.label} />
+          <span class="group-count">{String(grupo.items.length).padStart(2, '0')}</span>
         </div>
-        <div class="grid-projects">
-          {grupo.items.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
+        <div class="entries">
+          {grupo.items.map((p) => {
+            const idx = ++idxGlobal;
+            const rev = idx % 2 === 0;
+            const { title, subtitle, resumen, categoria, fecha, estado, mock, image, image_detail, resultado } =
+              p.data;
+            return (
+              <article class:list={['entry', 'corner', 'corner--inset', { 'entry--rev': rev }]}>
+                <a class="entry-cover" href={`/proyectos/${p.id}/`} aria-hidden="true" tabindex="-1">
+                  {(image_detail ?? image) && (
+                    <img
+                      class="entry-img"
+                      src={image_detail ?? image}
+                      alt=""
+                      loading="lazy"
+                    />
+                  )}
+                </a>
+                <div class="entry-body">
+                  <p class="entry-meta">
+                    <span class="entry-idx">{String(idx).padStart(2, '0')}</span>
+                    <span>{categoria}</span>
+                    {fecha && <span>{fecha}</span>}
+                  </p>
+                  <h2 class="entry-title">
+                    <a class="entry-link" href={`/proyectos/${p.id}/`}>{title}</a>
+                  </h2>
+                  {(resumen ?? subtitle) && <p class="entry-sub">{resumen ?? subtitle}</p>}
+                  <p class="entry-result">{resultado}</p>
+                  <p class="entry-foot">
+                    {estado && <span class="entry-state">{estado}</span>}
+                    {mock && <MockTag />}
+                    <span class="entry-go" aria-hidden="true">→</span>
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
