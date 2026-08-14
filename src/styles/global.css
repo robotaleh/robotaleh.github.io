@@ -991,6 +991,12 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.shot-link:hover .shot-media img {
+  transform: scale(1.03);
+  filter: brightness(0.92) saturate(0.95);
 }
 
 .shot-media--ghost {
