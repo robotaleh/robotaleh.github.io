@@ -1,31 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
-import MockTag from '../components/MockTag.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 import { getCollection } from 'astro:content';
 
-const herramientas = (
-  await getCollection('projects', ({ data }) => data.categoria === 'herramienta stream')
-).sort((a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99));
+const herramientas = await getCollection('projects', ({ data }) => data.categoria === 'herramienta stream');
+
+const fases = [
+  {
+    id: 'irtimer',
+    num: '01',
+    kicker: 'cronometrar en la pista',
+  },
+  {
+    id: 'streamhud',
+    num: '02',
+    kicker: 'el overlay que no estorba',
+  },
+  {
+    id: 'streamflow',
+    num: '03',
+    kicker: 'el archivo que no se pierde',
+  },
+];
+
+const etapas = fases
+  .map((f) => ({ f, h: herramientas.find((h) => h.id === f.id)! }))
+  .filter(({ h }) => h);
 ---
 
 <Base
   title="Stream"
-  description="Herramientas propias para el directo: guardado de VOD, generación de clips y overlay de chat clickthrough."
+  description="El canal de OPRobots y las herramientas propias para el directo: cronómetros, overlay, control desde la tablet y emisión IRL."
 >
   <header class="page-head">
     <div class="wrap">
-      <p class="label">OPRobots · twitch · youtube</p>
+      <p class="label">el taller en directo</p>
       <h1>Stream</h1>
       <p>
-        El canal del equipo y las herramientas que construyo para el flujo del directo: VODs
-        archivados automáticamente, clips sin cortar la retransmisión y un overlay de chat
-        que no se interpone.
-      </p>
-      <p class="masthead-lead">
-        En los directos hacemos divulgación de robótica de competición: enseñamos cómo hacemos
-        nuestros robots y resolvemos las dudas de quien nos ve, para animarle a fabricar los
-        suyos y elevar la escena en España y en los países de habla hispana.
+        Robótica de competición construida delante de la cámara: el taller de OPRobots, sus
+        robots y sus pistas, en directo. Y para que el directo no muera con la retransmisión,
+        me construyo las herramientas que lo alimentan y lo manejo desde la tablet — aquí está
+        el flujo completo, <em>de la pista al Short</em>.
       </p>
     </div>
   </header>
@@ -33,25 +48,47 @@ const herramientas = (
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <SectionLabel index="01" text="Herramientas del directo" />
+        <SectionLabel index="01" text="El flujo de un directo" />
       </div>
-      <div class="timeline">
-        {herramientas.map((h, i) => (
-          <article class="timeline-item">
-            <div>
-              <span class="timeline-year">{String(i + 1).padStart(2, '0')}</span>
-              <span class="timeline-tag nac">herramienta</span>
-            </div>
-            <div>
-              <h2 class="timeline-title">
-                <a href={`/proyectos/${h.id}/`}>{h.data.title}</a>{' '}
-                {h.data.mock && <MockTag />}
-              </h2>
-              {h.data.subtitle && <p class="timeline-detail">{h.data.subtitle}</p>}
-              {h.data.estado && <p class="timeline-place">estado: {h.data.estado}</p>}
-            </div>
-          </article>
-        ))}
+      <div class="fases">
+        {etapas.map(({ f, h }, i) => {
+          const rev = i % 2 === 1;
+          return (
+            <article class:list={['fase', { 'fase--rev': rev }]}>
+              <p class="fase-kicker">
+                <span class="fase-num">{f.num}</span> · {f.kicker}
+              </p>
+              <div class="fase-grid">
+                <a
+                  class="fase-media"
+                  href={`/proyectos/${h.id}/`}
+                  aria-hidden="true"
+                  tabindex="-1"
+                >
+                  {(h.data.image_detail ?? h.data.image) && (
+                    <img
+                      src={h.data.image_detail ?? h.data.image}
+                      alt=""
+                      loading="lazy"
+                    />
+                  )}
+                </a>
+                <div class="fase-body">
+                  <p class="fase-title">
+                    <a href={`/proyectos/${h.id}/`}>{h.data.title}</a>
+                  </p>
+                  <p class="fase-text">{h.data.resumen ?? h.data.subtitle}</p>
+                  <p class="fase-foot">
+                    {h.data.resultado && <span class="fase-chip">{h.data.resultado}</span>}
+                    {h.data.estado && (
+                      <span class="fase-estado">estado: {h.data.estado}</span>
+                    )}
+                  </p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -59,16 +96,121 @@ const herramientas = (
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <SectionLabel index="02" text="Canal" />
+        <SectionLabel index="02" text="El control" />
       </div>
       <p class="masthead-lead">
-        Robótica de competición en directo: desarrollo y competiciones, con el hardware y el
-        software del equipo abiertos.
+        El directo no se maneja desde el PC: se maneja desde la tablet. Un botón de MacroDeck no
+        cambia una escena — ejecuta una secuencia.
       </p>
-      <p>
-        <a class="btn" href="https://www.twitch.tv/oprobots" rel="me">twitch ↗</a>{' '}
-        <a class="btn" href="https://www.youtube.com/@oprobots" rel="me">youtube ↗</a>
+      <div class="spec">
+        <p class="spec-row">
+          <span class="spec-kicker">emisión</span>
+          <span class="spec-text">OBS Studio · canvas 2K → 1080p60 · NVENC · stinger propio</span>
+        </p>
+        <p class="spec-row">
+          <span class="spec-kicker">escenas</span>
+          <span class="spec-text">prefijos [E] [C] [U] [S] [G] · anidadas: se editan una vez, se aplican a todas</span>
+        </p>
+        <p class="spec-row">
+          <span class="spec-kicker">audio</span>
+          <span class="spec-text">6 pistas por aplicación · la música solo en el directo, el VOD limpio</span>
+        </p>
+        <p class="spec-row">
+          <span class="spec-kicker">control</span>
+          <span class="spec-text">MacroDeck v2 · tablet y móvil por red local · 7 dispositivos</span>
+        </p>
+        <p class="spec-row">
+          <span class="spec-kicker">reflejos</span>
+          <span class="spec-text">replay buffer de 45 segundos a un botón</span>
+        </p>
+      </div>
+      <div class="duo">
+        <div class="duo-media">
+          <figure class="shot-media">
+            <img
+              src="/images/mock_macrodeck_01.webp"
+              alt="Interfaz simulada de MacroDeck v2 en tablet: botón «[E] vscode codigo» resaltado"
+              loading="lazy"
+            />
+          </figure>
+          <p class="duo-cap">captura simulada · mock</p>
+        </div>
+        <div class="btn-seq">
+          <p class="btn-seq-title">botón «VSCode» — una pulsación, tres acciones</p>
+          <ol class="btn-seq-list">
+            <li>escena → [E] VSCode Codigo</li>
+            <li>micro de cascos → off</li>
+            <li>micro de sobremesa → on</li>
+          </ol>
+          <p class="btn-seq-note">los botones muestran estado en vivo: escena actual, FPS, bitrate y CPU</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="03" text="En carretera" />
+      </div>
+      <p class="masthead-lead">
+        Cuando la competición se va fuera, el directo sale del taller: la pista se emite por SRT
+        desde el móvil y llega a Twitch sin pasar por casa.
       </p>
+      <div class="duo duo--swap">
+        <div>
+          <p class="irl-line">
+            android · IRL Pro / iphone · Moblin · <span class="irl-srt">SRT</span>
+          </p>
+          <p class="irl-text">
+            El perfil OPRobots IRL de MacroDeck acompaña la salida: monitor de señal SRT, estado
+            del directo y CPU, FPS y bitrate al alcance del pulgar — del taller a la pista de
+            fuera, la retransmisión no se detiene.
+          </p>
+        </div>
+        <div class="duo-media">
+          <figure class="shot-media">
+            <img
+              src="/images/mock_irl_01.webp"
+              alt="Panel simulado del perfil OPRobots IRL: señal SRT, estado del directo, FPS y CPU"
+              loading="lazy"
+            />
+          </figure>
+          <p class="duo-cap">captura simulada · mock</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="04" text="El canal" />
+      </div>
+      <div class="live-head">
+        <figure class="channel-logo">
+          <img
+            src="/images/opr_logo.webp"
+            alt="Logo de OPRobots"
+            width="560"
+            height="268"
+          />
+        </figure>
+        <div class="channel-body">
+          <h2 class="channel-title">Robótica de competición, en abierto</h2>
+          <p class="channel-text">
+            Divulgación desde dentro del taller: diseñamos, depuramos y competimos con el
+            hardware y el software del equipo abiertos, y con quien nos ve preguntando en
+            vivo. La escena robótica en español todavía es pequeña — queremos ayudar a
+            agrandarla.
+          </p>
+          <p class="live-links">
+            <a href="https://www.twitch.tv/oprobots" rel="me">twitch.tv/oprobots ↗</a>
+            <span class="live-links-sep" aria-hidden="true">·</span>
+            <a href="https://www.youtube.com/@oprobots" rel="me">youtube.com/@oprobots ↗</a>
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
