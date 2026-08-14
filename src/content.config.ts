@@ -47,6 +47,9 @@ const logros = defineCollection({
     año: z.string().optional(),
     lugar: z.string().optional(),
     detalle: z.string().optional(),
+    victorias: z.number().optional(),
+    revalidado: z.boolean().optional(),
+    frase: z.string().optional(),
     orden: z.number().optional(),
   }),
 });

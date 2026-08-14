@@ -1379,6 +1379,183 @@ table.results {
   }
 }
 
+/* --- logros: cita, datos y registro ----------------------------- */
+
+.quote {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.1rem, 2vw, 1.5rem) 0 clamp(1.1rem, 2vw, 1.5rem)
+    clamp(1.5rem, 4vw, 3rem);
+}
+
+.quote::before {
+  content: '“';
+  position: absolute;
+  top: -0.6rem;
+  left: clamp(0.25rem, 1vw, 0.75rem);
+  z-index: 0;
+  font-family: var(--display);
+  font-size: clamp(5rem, 9vw, 7rem);
+  line-height: 1;
+  color: var(--pink);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.quote p,
+.quote cite {
+  position: relative;
+  z-index: 1;
+}
+
+.quote p {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.quote p em {
+  font-style: italic;
+  color: var(--pink);
+}
+
+.quote cite {
+  display: block;
+  margin-top: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.logros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logro {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+  padding: clamp(1.6rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.logro--rev {
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, auto);
+}
+
+.logro--rev .logro-hero {
+  order: 2;
+  text-align: right;
+}
+
+.logro-hero {
+  display: flex;
+  flex-direction: column;
+}
+
+.logro-num {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+  color: var(--fg);
+}
+
+.logro-hero-year {
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pink);
+}
+
+.logro-kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.logro-kicker .tipo {
+  color: var(--green-strong);
+}
+
+.logro-frase {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.logro-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0;
+}
+
+.logro-chip {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--green-strong);
+  color: var(--green-strong);
+}
+
+.logro-chip--inv {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.logro-chip--rev {
+  border-color: var(--line-strong);
+  color: var(--fg-faint);
+}
+
+@media (max-width: 46rem) {
+  .logro,
+  .logro--rev {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .logro--rev .logro-hero {
+    order: 0;
+    text-align: left;
+  }
+
+  .logro-hero {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .logro-num {
+    font-size: 1.4rem;
+  }
+
+  .logro-hero-year {
+    margin-top: 0;
+  }
+}
+
 /* --- hoja de ruta ----------------------------------------------- */
 
 .route {

@@ -1,8 +1,10 @@
 {
   "titulo": "Robochallenge",
   "tipo": "internacional",
-  "lugar": "Rumanía",
   "año": "2022",
+  "lugar": "Rumanía",
   "detalle": "2× victorias en Maze.",
+  "frase": "Dominado el laberinto del Robochallenge: dos victorias en Rumanía.",
+  "victorias": 2,
   "orden": 1
 }

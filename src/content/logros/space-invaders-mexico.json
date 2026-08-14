@@ -1,8 +1,10 @@
 {
   "titulo": "Space Invaders Games II",
   "tipo": "internacional",
-  "lugar": "México",
   "año": "2022",
+  "lugar": "México",
   "detalle": "Victoria en laberinto.",
+  "frase": "Victoria en el laberinto de la Space Invaders Games II — primera parada fuera de Europa.",
+  "victorias": 1,
   "orden": 2
 }

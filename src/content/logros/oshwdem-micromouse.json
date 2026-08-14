@@ -3,5 +3,8 @@
   "tipo": "nacional",
   "lugar": "España",
   "detalle": "2× victorias en micromouse (ZoroBot3) — título revalidado.",
+  "frase": "Campeones de España en micromouse — título revalidado.",
+  "victorias": 2,
+  "revalidado": true,
   "orden": 7
 }
