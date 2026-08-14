@@ -38,11 +38,6 @@ const grupos = dominios
       .sort(sortProyectos),
   }))
   .filter((g) => g.items.length > 0);
-
-const esRobot = (cat: string) => !['herramienta stream', 'otros'].includes(cat);
-const total = projects.length;
-const totalRobots = projects.filter((p) => esRobot(p.data.categoria)).length;
-const totalTools = projects.filter((p) => p.data.categoria === 'herramienta stream').length;
 ---
 
 <Base
@@ -54,12 +49,10 @@ const totalTools = projects.filter((p) => p.data.categoria === 'herramienta stre
       <p class="label">registro de proyectos</p>
       <h1>Proyectos</h1>
       <p>
-        Robots de competición y herramientas del directo. Cada proyecto: problema, solución y
-        resultado medible.
-      </p>
-      <p class="registry-stats">
-        <span class="reg-num">{total}</span> proyectos · <span class="reg-num">{totalRobots}</span>{' '}
-        robots · <span class="reg-num">{totalTools}</span> herramientas del directo
+        Estos son mis proyectos más importantes, los que más orgullo me dan: desde los robots de
+        OPRobots que se juegan los podios en <em>pistas de medio mundo</em> hasta las herramientas
+        que me he construido para hacerme la vida más fácil, dentro y fuera del directo. De cada uno
+        cuento cómo nació la idea, cómo lo resolví y el resultado que quedó.
       </p>
     </div>
   </header>

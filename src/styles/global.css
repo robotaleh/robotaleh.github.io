@@ -71,7 +71,7 @@
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --maxw: 64rem;
-  --section-space: clamp(2.75rem, 5vw, 4rem);
+  --section-space: clamp(2.5rem, 6vw, 4rem);
 }
 
 *,
@@ -1537,13 +1537,17 @@ table.results {
 /* --- cabecera de páginas interiores ---------------------------- */
 
 .page-head {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 var(--section-space);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 var(--section-space);
 }
 
 .page-head p {
-  max-width: 46rem;
   margin: 0;
   color: var(--fg-soft);
+}
+
+.page-head p em {
+  font-style: italic;
+  color: var(--pink);
 }
 
 /* cabecera de página de proyecto */
@@ -1572,14 +1576,6 @@ table.results {
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--fg-faint);
-}
-
-.registry-stats {
-  margin: 1rem 0 0;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: var(--green-strong);
 }
 
 /* --- registro editorial de proyectos ---------------------------- */
@@ -1642,10 +1638,6 @@ table.results {
 
 .entry-meta .entry-idx {
   font-weight: 700;
-  color: var(--pink);
-}
-
-.reg-num {
   color: var(--pink);
 }
 
