@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+---
+
+<Base
+  title="Sobre mí"
+  description="Álex Santos (robotaleh): desarrollador backend, director de software en OPRobots y streamer con herramientas propias — quién soy y cómo contactarme."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label">quién soy</p>
+      <h1>Sobre mí</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="statement">
+        Soy Álex Santos — <em>robotaleh</em>: escribo el software que corre en la pista y las
+        herramientas que lo llevan al directo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="duo duo--swap">
+        <div>
+          <p class="label">el manifiesto</p>
+          <ol class="tesis">
+            <li>
+              <span class="tesis-num">01</span>
+              <div class="tesis-body">
+                <span class="tesis-title">la competición es el mejor test para el código</span>
+                <p class="tesis-dev">si el código aguanta la pista, aguanta producción</p>
+              </div>
+            </li>
+            <li>
+              <span class="tesis-num">02</span>
+              <div class="tesis-body">
+                <span class="tesis-title">si lo construyo, lo comparto</span>
+                <p class="tesis-dev">lo que corregimos en un sensor lo aprende quien abra el repositorio</p>
+              </div>
+            </li>
+            <li>
+              <span class="tesis-num">03</span>
+              <div class="tesis-body">
+                <span class="tesis-title">un directo no es una demo, es un taller abierto</span>
+                <p class="tesis-dev">un fallo en vivo enseña más que una demo perfecta</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="duo-media">
+          <figure class="shot-media">
+            <img
+              src="/images/mock_sobre_mi_01.webp"
+              alt="Foto simulada: Álex de espaldas con la camiseta del equipo, colocando a ZoroBot en el laberinto"
+              loading="lazy"
+            />
+          </figure>
+          <p class="duo-cap">foto simulada · mock — de espaldas, camiseta del equipo, ZoroBot en el laberinto</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="01" text="el papel en OPRobots" />
+      </div>
+      <div class="duo">
+        <div class="spec">
+          <p class="spec-row">
+            <span class="spec-kicker">rol</span>
+            <span class="spec-text">director de software</span>
+          </p>
+          <p class="spec-row">
+            <span class="spec-kicker">código</span>
+            <span class="spec-text">+40 repos públicos abiertos</span>
+          </p>
+          <p class="spec-row">
+            <span class="spec-kicker">web</span>
+            <span class="spec-text">oprobots.org</span>
+          </p>
+          <p class="spec-row">
+            <span class="spec-kicker">directos</span>
+            <span class="spec-text">canal y herramientas propias</span>
+          </p>
+          <p class="spec-row">
+            <span class="spec-kicker">desde</span>
+            <span class="spec-text">2017, co-fundador</span>
+          </p>
+        </div>
+        <div class="duo-media">
+          <figure class="shot-media">
+            <img
+              src="/images/mock_datos_01.webp"
+              alt="Captura simulada de análisis de datos del robot: gráfica de velocidad y telemetría"
+              loading="lazy"
+            />
+          </figure>
+          <p class="duo-cap">captura simulada · mock — análisis de datos del robot</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <blockquote class="quote">
+        <p>La competición enseña a medir: <em>si no se mide, no se mejora.</em></p>
+        <cite>—— robotaleh</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="02" text="hablemos" />
+      </div>
+      <p class="live-links">
+        <a href="mailto:contacto&#64;robotaleh&#46;dev">contacto&#64;robotaleh&#46;dev ↗</a>
+        <span class="live-links-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/robotaleh" rel="me">github.com/robotaleh ↗</a>
+        <span class="live-links-sep" aria-hidden="true">·</span>
+        <a href="https://www.instagram.com/robotaleh/" rel="me">instagram.com/robotaleh ↗</a>
+        <span class="live-links-sep" aria-hidden="true">·</span>
+        <a href="https://es.linkedin.com/in/alex-santos-robotaleh" rel="me">
+          linkedin.com/in/alex-santos-robotaleh ↗
+        </a>
+      </p>
+    </div>
+  </section>
+</Base>
