@@ -63,14 +63,14 @@ const grupos = dominios
           <SectionLabel index={String(gi + 1).padStart(2, '0')} text={grupo.d.label} />
           <span class="group-count">{String(grupo.items.length).padStart(2, '0')}</span>
         </div>
-        <div class="entries">
+        <div class="entries corner corner--inset">
           {grupo.items.map((p) => {
             const idx = ++idxGlobal;
             const rev = idx % 2 === 0;
             const { title, subtitle, resumen, categoria, fecha, estado, mock, image, image_detail, resultado } =
               p.data;
             return (
-              <article class:list={['entry', 'corner', 'corner--inset', { 'entry--rev': rev }]}>
+              <article class:list={['entry', { 'entry--rev': rev }]}>
                 <a class="entry-cover" href={`/proyectos/${p.id}/`} aria-hidden="true" tabindex="-1">
                   {(image_detail ?? image) && (
                     <img

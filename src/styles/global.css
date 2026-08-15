@@ -450,6 +450,10 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
+.duo .portrait {
+  margin-top: 0;
+}
+
 @media (max-width: 760px) {
   .masthead-grid {
     grid-template-columns: 1fr 10.5rem;
@@ -621,6 +625,17 @@ h3 {
   right: 0;
 }
 
+.corner--rev::after {
+  right: auto;
+  left: -1px;
+  border-right: 0;
+  border-left: 3px solid var(--green);
+}
+
+.corner--inset.corner--rev::after {
+  left: 0;
+}
+
 /* --- secciones ------------------------------------------------ */
 
 .section {
@@ -637,6 +652,10 @@ h3 {
 
 .section-head .label {
   margin: 0;
+}
+
+.section-head--right {
+  justify-content: flex-end;
 }
 
 .section-link {
@@ -1058,10 +1077,6 @@ h3 {
 .shot-link:hover .shot-media img {
   transform: scale(1.03);
   filter: brightness(0.92) saturate(0.95);
-}
-
-.shot-media--portrait {
-  aspect-ratio: 3 / 4;
 }
 
 .shot-media--ghost {
@@ -1592,6 +1607,20 @@ table.results {
   grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
 }
 
+.duo--row {
+  border-top: 1px solid var(--line);
+}
+
+.duo--row .spec {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.section-head + .duo {
+  margin-top: 0;
+  align-items: center;
+}
+
 .duo--swap .duo-media {
   order: 2;
 }
@@ -1704,6 +1733,14 @@ table.results {
 .logro--rev .logro-hero {
   order: 2;
   text-align: right;
+}
+
+.logro--rev .logro-body {
+  text-align: right;
+}
+
+.logro--rev .logro-foot {
+  justify-content: flex-end;
 }
 
 .logro-hero {
@@ -2002,9 +2039,10 @@ table.results {
 
 .jobs {
   list-style: none;
-  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
-  padding: 0;
+  margin: 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 0;
   border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .job {
@@ -2122,15 +2160,16 @@ table.results {
 .entries {
   display: flex;
   flex-direction: column;
+  border-top: 1px solid var(--line);
 }
 
 .entry {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
   padding: clamp(1.75rem, 3vw, 2.5rem) 0;
-  border-top: 1px solid var(--line);
 }
 
 .entry:last-child {

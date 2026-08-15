@@ -34,10 +34,10 @@ import SectionLabel from '../components/SectionLabel.astro';
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head group-head">
         <SectionLabel index="01" text="trayectoria profesional" />
       </div>
-      <ol class="jobs">
+      <ol class="jobs corner corner--inset">
         <li class="job job--current">
           <div class="job-head">
             <p class="job-kicker">
@@ -74,19 +74,21 @@ import SectionLabel from '../components/SectionLabel.astro';
 
   <section class="section">
     <div class="wrap">
-      <div class="duo">
+      <div class="section-head section-head--right group-head">
+        <SectionLabel index="02" text="cómo trabajo" />
+      </div>
+      <div class="duo duo--row corner corner--inset corner--rev">
         <div class="duo-media">
-          <figure class="shot-media shot-media--portrait">
+          <figure class="portrait">
             <img
               src="/images/about_me_02.webp"
-              alt="Álex de espaldas con la camiseta del equipo, colocando a ZoroBot en el laberinto"
+              alt="Álex colocando a FujitoraBot2 en la pista de la OSHWDem"
               loading="lazy"
             />
+            <figcaption class="media-cap">fig. 02 — poniendo a FujitoraBot2 en pista, OSHWDem</figcaption>
           </figure>
-          <p class="duo-cap">de espaldas, camiseta del equipo, ZoroBot en el laberinto</p>
         </div>
         <div>
-          <p class="label">cómo trabajo</p>
           <ol class="tesis">
             <li>
               <span class="tesis-num">01</span>
@@ -126,10 +128,19 @@ import SectionLabel from '../components/SectionLabel.astro';
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <SectionLabel index="02" text="el papel en OPRobots" />
+      <blockquote class="quote">
+        <p>De la competición me llevo una regla: <em>si algo no se mide, no sabes si ha mejorado.</em></p>
+        <cite>—— robotaleh</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head group-head">
+        <SectionLabel index="03" text="el papel en OPRobots" />
       </div>
-      <div class="duo duo--swap">
+      <div class="duo duo--swap duo--row corner corner--inset">
         <div class="spec">
           <p class="spec-row">
             <span class="spec-kicker">rol</span>
@@ -153,14 +164,14 @@ import SectionLabel from '../components/SectionLabel.astro';
           </p>
         </div>
         <div class="duo-media">
-          <figure class="shot-media shot-media--portrait">
+          <figure class="portrait">
             <img
-              src="/images/zorobot3_data_analisis.webp"
-              alt="Análisis de datos de ZoroBot: telemetría y gráficas del robot"
+              src="/images/about_me_03.webp"
+              alt="Álex preparando a ZoroBot3 antes de la run ganadora en la OSHWDem"
               loading="lazy"
             />
+            <figcaption class="media-cap">fig. 03 — preparando a ZoroBot3 para la run ganadora, OSHWDem</figcaption>
           </figure>
-          <p class="duo-cap">análisis de datos de ZoroBot — telemetría de pista</p>
         </div>
       </div>
     </div>
@@ -168,17 +179,8 @@ import SectionLabel from '../components/SectionLabel.astro';
 
   <section class="section">
     <div class="wrap">
-      <blockquote class="quote">
-        <p>De la competición me llevo una regla: <em>si algo no se mide, no sabes si ha mejorado.</em></p>
-        <cite>—— robotaleh</cite>
-      </blockquote>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <SectionLabel index="03" text="hablemos" />
+      <div class="section-head group-head">
+        <SectionLabel index="04" text="hablemos" />
       </div>
       <p class="live-links">
         <a href="mailto:contacto&#64;robotaleh&#46;dev">contacto&#64;robotaleh&#46;dev ↗</a>

@@ -37,7 +37,7 @@ const logros = (await getCollection('logros')).sort(
         {logros.map((l, i) => {
           const rev = i % 2 === 1;
           return (
-            <li class:list={['logro', 'corner', 'corner--inset', { 'logro--rev': rev }]}>
+            <li class:list={['logro', 'corner', 'corner--inset', { 'logro--rev': rev, 'corner--rev': rev }]}>
               <div class="logro-hero">
                 <span class="logro-num">{String(i + 1).padStart(2, '0')}</span>
                 {l.data.año && <span class="logro-hero-year">{l.data.año}</span>}
