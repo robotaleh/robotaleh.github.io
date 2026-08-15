@@ -279,11 +279,11 @@ h3 {
 
 .masthead-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1.55fr 1fr;
   grid-template-areas:
-    'intro'
-    'body';
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+    'intro portrait'
+    'body portrait';
+  gap: clamp(1.25rem, 2.5vw, 2rem) clamp(2rem, 5vw, 4.5rem);
   align-items: start;
 }
 
@@ -295,9 +295,13 @@ h3 {
   grid-area: body;
 }
 
+.masthead-grid .portrait {
+  grid-area: portrait;
+}
+
 @media (min-width: 64rem) {
-  .masthead-body {
-    max-width: 42rem;
+  .masthead-grid {
+    grid-template-columns: 1.55fr 0.7fr;
   }
 }
 
@@ -448,12 +452,17 @@ h3 {
 
 @media (max-width: 760px) {
   .masthead-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 10.5rem;
     grid-template-areas:
-      'intro'
-      'body';
+      'intro portrait'
+      'body body';
     gap: 1.25rem;
-    align-items: start;
+    align-items: center;
+  }
+
+  .portrait {
+    max-width: none;
+    margin: 0;
   }
 
   .masthead-intro .masthead-title {
@@ -1947,6 +1956,29 @@ table.results {
 }
 
 /* --- cabecera de páginas interiores ---------------------------- */
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.page-head .letter-meta {
+  margin: 1.5rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+@media (max-width: 760px) {
+  .letter-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
 
 .page-head {
   padding: clamp(2.5rem, 6vw, 4rem) 0 var(--section-space);
