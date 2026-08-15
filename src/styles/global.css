@@ -1060,6 +1060,10 @@ h3 {
   filter: brightness(0.92) saturate(0.95);
 }
 
+.shot-media--portrait {
+  aspect-ratio: 3 / 4;
+}
+
 .shot-media--ghost {
   display: flex;
   align-items: center;
@@ -1992,6 +1996,97 @@ table.results {
 .page-head p em {
   font-style: italic;
   color: var(--pink);
+}
+
+/* --- trayectoria profesional (CV editorial) -------------------- */
+
+.jobs {
+  list-style: none;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+}
+
+.job {
+  position: relative;
+  padding: 0 0 2.25rem 1.75rem;
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+}
+
+.job--current::before {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.job-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.job-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.job-tag {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--pink);
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.job-period {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--fg-soft);
+}
+
+.job-role {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.2rem, 2vw + 0.4rem, 1.6rem);
+}
+
+.job-desc {
+  max-width: 48rem;
+  margin: 0 0 0.6rem;
+  color: var(--fg-soft);
+}
+
+.job-stack {
+  margin: 0 0 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--fg-faint);
+}
+
+.job-site {
+  margin: 0;
 }
 
 /* cabecera de página de proyecto */

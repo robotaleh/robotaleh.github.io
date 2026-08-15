@@ -34,61 +34,92 @@ import SectionLabel from '../components/SectionLabel.astro';
 
   <section class="section">
     <div class="wrap">
-      <div class="duo duo--swap">
-        <div>
-          <p class="label">el manifiesto</p>
-          <ol class="tesis">
-            <li>
-              <span class="tesis-num">01</span>
-              <div class="tesis-body">
-                <span class="tesis-title">la competición es el mejor test para el código</span>
-                <p class="tesis-dev">si el código aguanta la pista, aguanta producción</p>
-              </div>
-            </li>
-            <li>
-              <span class="tesis-num">02</span>
-              <div class="tesis-body">
-                <span class="tesis-title">si lo construyo, lo comparto</span>
-                <p class="tesis-dev">lo que corregimos en un sensor lo aprende quien abra el repositorio</p>
-              </div>
-            </li>
-            <li>
-              <span class="tesis-num">03</span>
-              <div class="tesis-body">
-                <span class="tesis-title">un directo no es una demo, es un taller abierto</span>
-                <p class="tesis-dev">un fallo en vivo enseña más que una demo perfecta</p>
-              </div>
-            </li>
-          </ol>
-        </div>
+      <div class="section-head">
+        <SectionLabel index="01" text="trayectoria profesional" />
+      </div>
+      <ol class="jobs">
+        <li class="job job--current">
+          <div class="job-head">
+            <p class="job-kicker">
+              <span class="job-tag">actual</span> netcentric — cognizant digital business
+            </p>
+            <p class="job-period">05/2025 → presente</p>
+          </div>
+          <h2 class="job-role">Junior Backend Software Engineer</h2>
+          <p class="job-desc">
+            Desarrollo backend en Java dentro del ecosistema Adobe Experience Cloud: servicios
+            y componentes para plataformas de experiencia digital a gran escala.
+          </p>
+          <p class="job-stack">java · spring boot · maven · adobe experience manager</p>
+          <p class="job-site"><a href="https://www.netcentric.biz">netcentric.biz ↗</a></p>
+        </li>
+        <li class="job">
+          <div class="job-head">
+            <p class="job-kicker">ayco internet</p>
+            <p class="job-period">2016 → 2025</p>
+          </div>
+          <h2 class="job-role">
+            Desarrollador Web Full-Stack y Responsable de Automatización Web
+          </h2>
+          <p class="job-desc">
+            Desarrollaba aplicaciones web a medida —eCommerce, integraciones— y llevaba la
+            automatización de procesos web con Selenium y Java.
+          </p>
+          <p class="job-stack">java · selenium · php · mysql · javascript · smarty</p>
+          <p class="job-site"><a href="https://www.ayco.net">ayco.net ↗</a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="duo">
         <div class="duo-media">
-          <figure class="shot-media">
+          <figure class="shot-media shot-media--portrait">
             <img
-              src="/images/about_me_01.webp"
+              src="/images/about_me_02.webp"
               alt="Álex de espaldas con la camiseta del equipo, colocando a ZoroBot en el laberinto"
               loading="lazy"
             />
           </figure>
           <p class="duo-cap">de espaldas, camiseta del equipo, ZoroBot en el laberinto</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <SectionLabel index="01" text="trayectoria" />
-      </div>
-      <div class="spec">
-        <p class="spec-row">
-          <span class="spec-kicker">full-stack web</span>
-          <span class="spec-text">2016 → 2025 — automatización con Selenium y Java</span>
-        </p>
-        <p class="spec-row">
-          <span class="spec-kicker">backend java</span>
-          <span class="spec-text">desde 05/2025 — especialización actual</span>
-        </p>
+        <div>
+          <p class="label">cómo trabajo</p>
+          <ol class="tesis">
+            <li>
+              <span class="tesis-num">01</span>
+              <div class="tesis-body">
+                <span class="tesis-title">Pruebo el código en la pista</span>
+                <p class="tesis-dev">
+                  He visto fallar en competición cosas que en el banco iban perfectas; así
+                  que ahora todo lo que toco lo pruebo en las condiciones reales.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="tesis-num">02</span>
+              <div class="tesis-body">
+                <span class="tesis-title">Lo que construyo, lo comparto</span>
+                <p class="tesis-dev">
+                  Los repositorios del equipo son abiertos desde hace años: si a nosotros nos
+                  costó aprender algo, que el siguiente no tenga que pasar por lo mismo.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="tesis-num">03</span>
+              <div class="tesis-body">
+                <span class="tesis-title">El directo es un taller, no una demo</span>
+                <p class="tesis-dev">
+                  Cuando hago stream enciendo la cámara y trabajo, con fallos incluidos: quien
+                  lo ve se lleva lo que hago de verdad, no una versión pulida.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -98,7 +129,7 @@ import SectionLabel from '../components/SectionLabel.astro';
       <div class="section-head">
         <SectionLabel index="02" text="el papel en OPRobots" />
       </div>
-      <div class="duo">
+      <div class="duo duo--swap">
         <div class="spec">
           <p class="spec-row">
             <span class="spec-kicker">rol</span>
@@ -122,7 +153,7 @@ import SectionLabel from '../components/SectionLabel.astro';
           </p>
         </div>
         <div class="duo-media">
-          <figure class="shot-media">
+          <figure class="shot-media shot-media--portrait">
             <img
               src="/images/zorobot3_data_analisis.webp"
               alt="Análisis de datos de ZoroBot: telemetría y gráficas del robot"
@@ -138,7 +169,7 @@ import SectionLabel from '../components/SectionLabel.astro';
   <section class="section">
     <div class="wrap">
       <blockquote class="quote">
-        <p>La competición enseña a medir: <em>si no se mide, no se mejora.</em></p>
+        <p>De la competición me llevo una regla: <em>si algo no se mide, no sabes si ha mejorado.</em></p>
         <cite>—— robotaleh</cite>
       </blockquote>
     </div>
