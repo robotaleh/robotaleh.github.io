@@ -16,10 +16,23 @@ import SectionLabel from '../components/SectionLabel.astro';
 
   <section class="section">
     <div class="wrap">
-      <p class="statement">
-        Soy Álex Santos — <em>robotaleh</em>: escribo el software que corre en la pista y las
-        herramientas que lo llevan al directo.
-      </p>
+      <div class="duo duo--swap">
+        <div>
+          <p class="statement">
+            Soy Álex Santos — <em>robotaleh</em>: escribo el software que corre en la pista y
+            las herramientas que lo llevan al directo.
+          </p>
+        </div>
+        <figure class="portrait corner">
+          <img
+            src="/images/retrato.webp"
+            alt="retrato de robotaleh"
+            width="512"
+            height="512"
+          />
+          <figcaption class="media-cap">fig. 01 — robotaleh</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -69,7 +82,25 @@ import SectionLabel from '../components/SectionLabel.astro';
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <SectionLabel index="01" text="el papel en OPRobots" />
+        <SectionLabel index="01" text="trayectoria" />
+      </div>
+      <div class="spec">
+        <p class="spec-row">
+          <span class="spec-kicker">full-stack web</span>
+          <span class="spec-text">2016 → 2025 — automatización con Selenium y Java</span>
+        </p>
+        <p class="spec-row">
+          <span class="spec-kicker">backend java</span>
+          <span class="spec-text">desde 05/2025 — especialización actual</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <SectionLabel index="02" text="el papel en OPRobots" />
       </div>
       <div class="duo">
         <div class="spec">
@@ -120,7 +151,7 @@ import SectionLabel from '../components/SectionLabel.astro';
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <SectionLabel index="02" text="hablemos" />
+        <SectionLabel index="03" text="hablemos" />
       </div>
       <p class="live-links">
         <a href="mailto:contacto&#64;robotaleh&#46;dev">contacto&#64;robotaleh&#46;dev ↗</a>
